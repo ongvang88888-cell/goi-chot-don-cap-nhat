@@ -1,16 +1,12 @@
 <!DOCTYPE html><meta charset="utf-8"><title>thu</title><pre id="p">dang thu</pre><script>
-(async()=>{const T='https://ntfy.sh/gcd-thu-'+Math.random().toString(36).slice(2,14),L=[];
-const thu=async(ten,u,o)=>{const t=Date.now();try{const r=await fetch(u,o);const b=(await r.text());L.push(ten+': '+r.status+' '+b.slice(0,160)+' ['+b.length+'] '+(Date.now()-t)+'ms');}catch(e){L.push(ten+': LOI '+e.name+' '+e.message+' '+(Date.now()-t)+'ms');}document.getElementById('p').textContent=L.join('\n');};
-const dai='A'.repeat(3900);
-await thu('POST ngan',T,{method:'POST',body:'xin'});
-await thu('POST no-referrer',T,{method:'POST',body:'xin',referrerPolicy:'no-referrer'});
-await thu('POST dai',T,{method:'POST',body:dai});
-await thu('PUT ngan',T,{method:'PUT',body:'xin'});
-await thu('GET publish',T+'/publish?message=xin');
-await thu('GET publish no-ref',T+'/publish?message=xin2',{referrerPolicy:'no-referrer'});
-await thu('GET publish dai',T+'/publish?message='+dai);
-await new Promise(r=>setTimeout(r,2500));
-await thu('doc latest',T+'/json?poll=1&since=latest');
-await thu('doc 12h',T+'/json?poll=1&since=12h');
-L.push('HET');document.getElementById('p').textContent=L.join('\n');})();
+const L=[],ghi=x=>{L.push(x);document.getElementById('p').textContent=L.join('\n');},E=new TextEncoder(),D=new TextDecoder();
+const chu=s=>{const b=E.encode(s);return[b.length>>8,b.length&255,...b];},goi=(d,b)=>{let n=b.length,l=[];do{let x=n%128;n=n>>7;if(n)x|=128;l.push(x);}while(n);return new Uint8Array([d,...l,...b]);};
+function noi(u,ten,viec){return new Promise(ok=>{const t=Date.now();let w;try{w=new WebSocket(u,'mqtt');}catch(e){ghi(ten+' LOI '+e);return ok();}w.binaryType='arraybuffer';let xong=0;const het=x=>{if(!xong){xong=1;ghi(ten+': '+x+' '+(Date.now()-t)+'ms');try{w.close()}catch(e){}ok();}};
+w.onopen=()=>w.send(goi(0x10,[...chu('MQTT'),4,2,0,60,...chu('gcdthu'+Math.random().toString(36).slice(2,12))]));w.onerror=()=>het('loi noi');w.onclose=e=>het('dong '+e.code);setTimeout(()=>het('qua gio'),9000);
+w.onmessage=m=>{const b=new Uint8Array(m.data);viec(b,w,het);};});}
+(async()=>{for(const [ten,u] of [['hivemq','wss://broker.hivemq.com:8884/mqtt'],['emqx','wss://broker.emqx.io:8084/mqtt'],['mosquitto','wss://test.mosquitto.org:8081/mqtt']]){
+const T='gcd/thu'+Math.random().toString(36).slice(2,14)+'/s',dai='B'.repeat(3900);
+await noi(u,ten+' gui',(b,w,het)=>{if(b[0]===0x20){if(b[3])return het('tu choi '+b[3]);w.send(goi(0x33,[...chu(T),0,7,...E.encode(dai)]));}else if(b[0]===0x40)het('da nhan');});
+await noi(u,ten+' doc lai',(b,w,het)=>{if(b[0]===0x20)w.send(goi(0x82,[0,1,...chu(T),0]));else if((b[0]&0xf0)===0x30)het('giu lai '+b.length+' byte retain='+(b[0]&1));});}
+ghi('HET');})();
 </script>
