@@ -1,5 +1,9 @@
 <!DOCTYPE html><meta charset=utf-8><pre id=o></pre><script>
-const o=document.getElementById('o'),g=x=>o.textContent+=x+'\n';
-const t=(l,p)=>{const d=performance.now();let w;try{w=p?new WebSocket(l,p):new WebSocket(l)}catch(e){g(l+' nem '+e);return}w.onopen=()=>g(l+' MO '+Math.round(performance.now()-d)+'ms');w.onclose=e=>g(l+' DONG '+e.code+' '+Math.round(performance.now()-d)+'ms')};
-t('wss://ntfy.sh/gcdthu123/ws');t('wss://broker.hivemq.com:8884/mqtt','mqtt');t('wss://broker.emqx.io:8084/mqtt','mqtt');t('wss://mqtt.eclipseprojects.io/mqtt','mqtt');t('wss://test.mosquitto.org/mqtt','mqtt');t('wss://echo.websocket.org');
+const o=document.getElementById('o'),g=x=>o.textContent+=x+'\n',E=new TextEncoder(),chu=t=>[0,t.length,...E.encode(t)],goi=(d,t)=>new Uint8Array([d,t.length,...t]);
+const h='gcd/thu'+Math.random().toString(16).slice(2)+'/s';
+function noi(l,ten,mk,viec){const w=new WebSocket(l,'mqtt'),d=performance.now(),id='gcd'+Math.random().toString(16).slice(2);w.binaryType='arraybuffer';w.onclose=e=>g(l+' DONG '+e.code+' '+Math.round(performance.now()-d));
+w.onopen=()=>{g(l+' MO');w.send(goi(16,[...chu('MQTT'),4,ten?194:2,0,60,...chu(id),...(ten?[...chu(ten),...chu(mk)]:[])]))};
+w.onmessage=e=>{const b=new Uint8Array(e.data);g(l+' nhan '+(b[0]>>4)+' ['+[...b.slice(0,5)]+'] '+(b[0]>>4==3?new TextDecoder().decode(b.slice(2)):''));if(b[0]>>4==2)viec(w)}}
+const gui=(l,a,b)=>{noi(l,a,b,w=>{w.send(goi(51,[...chu(h),0,1,...E.encode('GIU LAI')]));setTimeout(()=>noi(l,a,b,x=>x.send(goi(130,[0,1,...chu(h),0]))),2500)})};
+gui('wss://mqtt.eclipseprojects.io/mqtt');gui('wss://mqtt.eclipseprojects.io:443/mqtt');gui('wss://public.cloud.shiftr.io','public','public');
 </script>
