@@ -1,13 +1,12 @@
 {
- "ban": "2.2",
- "file": "CaiDat_GoiChotDon_2.2.exe",
- "sha256": "fb93ef7ac0e44361a4df6c9d63aaea30fc21db0fdca6cfb1a4a0d41ba3547285",
- "co": 15768576,
+ "ban": "2.3",
+ "file": "CaiDat_GoiChotDon_2.3.exe",
+ "sha256": "ca183079ff4be0ae6106f79d50144f2b747a66499ad0d511b27d66c4aab4af34",
+ "co": 15776256,
  "ngay": "2026-12-23",
  "ghi_chu": [
-  "Trang Học từ AI: nối Ollama trên máy, Gemini, Groq, OpenRouter và nhiều nguồn khác, học một lần rồi nhớ luôn trên máy.",
-  "Có sẵn hơn 250 cách khách hay nói, hiểu được nhiều câu lạ hơn hẳn mà không cần nguồn AI nào.",
-  "Gợi ý câu khách hay hỏi mà shop chưa khai. Bạn trả lời một lần là dùng được.",
-  "Lưu kiến thức ra file và nạp lại được."
+  "Đăng nhập bằng gói ChatGPT đang có để dạy phần mềm, không cần khóa API.",
+  "Dùng bất kỳ trang chat nào (ChatGPT, Gemini, Claude, Copilot, Grok) bằng cách chép dán.",
+  "Đăng nhập OpenRouter bằng một nút, không phải chép khóa."
  ]
 }
