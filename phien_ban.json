@@ -1,13 +1,14 @@
 {
- "ban": "2.4",
- "file": "CaiDat_GoiChotDon_2.4.exe",
- "sha256": "3d2b1e7c33f47ec6287c237f021392c7a48f04cc67f30bb74374fbdc9326500d",
- "co": 15789568,
+ "ban": "2.5",
+ "file": "CaiDat_GoiChotDon_2.5.exe",
+ "sha256": "8ad9f097cd5e89cb920d6faa66e2c1abcd63d757e48e0644de95fffe05165a2a",
+ "co": 15799296,
  "ngay": "2026-12-23",
  "ghi_chu": [
-  "Tự học liên tục: học tới trần của từng nguồn AI, nghỉ, có lượt mới thì tự học tiếp.",
-  "Các nguồn chấm chéo câu của nhau. Học xong mà hiểu kém đi thì tự quên phần đó.",
-  "Nguồn có thể trừ tiền chỉ chạy trong số lượt mỗi tháng bạn đặt.",
-  "Xem được số lượt đã dùng, lần chạm trần và mức hiểu đúng câu lạ theo ngày."
+  "Đăng nhập AI một lần, lưu hai bản trên máy: tắt máy, mất mạng, cập nhật đều không mất. Có lịch sử đăng nhập.",
+  "Một ô dán khóa cho mọi hãng, tự nhận ra khóa của hãng nào. Tự đổi mô hình khi hãng bỏ mô hình cũ.",
+  "Xem được gói ChatGPT đã dùng bao nhiêu, và chừa lại một phần cho bạn chat.",
+  "AI nói chuyện ghi đơn đúng hơn: nhiều màu nhiều size trong một câu, sửa số nhà, thêm món, hỏi lại khi địa chỉ thiếu.",
+  "AI không còn tự lên đơn khi khách chỉ xin hình, hỏi món khác, phàn nàn hoặc nói đã đặt rồi."
  ]
 }
