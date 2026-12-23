@@ -1,14 +1,11 @@
 {
- "ban": "1.8",
- "file": "CaiDat_GoiChotDon_1.8.exe",
- "sha256": "f33fe605c5266814c534075a5f10713e5c7bc6888c1f2d9080d34b3a19f55064",
- "co": 15690752,
+ "ban": "1.9",
+ "file": "CaiDat_GoiChotDon_1.9.exe",
+ "sha256": "986e32f34f46d28f31566f5764c9362aa081bd02155a796b0ee9c047c0719792",
+ "co": 15709184,
  "ngay": "2026-12-23",
  "ghi_chu": [
-  "Biết khách hỏi gì và câu trả lời nào của nhân viên đi cùng việc chốt được đơn, kèm cuộc gốc để nghe lại.",
-  "Nối các câu trả lời tốt nhất thành một cuộc gọi hoàn chỉnh cho AI dùng.",
-  "Nhập danh sách đơn hàng để biết chính xác cuộc nào chốt được.",
-  "Tìm ra câu khách hay hỏi mà sổ tay chưa có.",
-  "Sửa lỗi: giọng chuẩn bị trọn gói xong giờ được đưa vào dùng, nghe được từng câu; câu có chữ \"yên tâm\" không còn bị bỏ sót."
+  "Xem tiến độ và kết quả bằng điện thoại ở bất cứ đâu: vào Xem bằng điện thoại, bật rồi quét mã.",
+  "Số liệu được mã hóa trước khi gửi, không gửi ghi âm, lời thoại hay số điện thoại."
  ]
 }
