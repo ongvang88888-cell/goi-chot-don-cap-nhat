@@ -1,10 +1,14 @@
 {
- "ban": "1.7",
- "file": "CaiDat_GoiChotDon.exe",
- "sha256": "e2a43a190a684c20a555afbc65eb3fd959cc131ea31ad9aee32fb6f40339d029",
- "co": 15672320,
+ "ban": "1.8",
+ "file": "CaiDat_GoiChotDon_1.8.exe",
+ "sha256": "f33fe605c5266814c534075a5f10713e5c7bc6888c1f2d9080d34b3a19f55064",
+ "co": 15690752,
  "ngay": "2026-12-23",
  "ghi_chu": [
-  "Bản 1.7: viết kịch bản bằng máy, tự viết lại kịch bản có nút duyệt, chuẩn bị giọng trọn gói, trang Sẵn sàng gọi, giấy đồng ý in ra."
+  "Biết khách hỏi gì và câu trả lời nào của nhân viên đi cùng việc chốt được đơn, kèm cuộc gốc để nghe lại.",
+  "Nối các câu trả lời tốt nhất thành một cuộc gọi hoàn chỉnh cho AI dùng.",
+  "Nhập danh sách đơn hàng để biết chính xác cuộc nào chốt được.",
+  "Tìm ra câu khách hay hỏi mà sổ tay chưa có.",
+  "Sửa lỗi: giọng chuẩn bị trọn gói xong giờ được đưa vào dùng, nghe được từng câu; câu có chữ \"yên tâm\" không còn bị bỏ sót."
  ]
 }
