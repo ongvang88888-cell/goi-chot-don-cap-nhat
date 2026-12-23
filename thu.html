@@ -1,0 +1,16 @@
+<!DOCTYPE html><meta charset="utf-8"><title>thu</title><pre id="p">dang thu</pre><script>
+(async()=>{const T='https://ntfy.sh/gcd-thu-'+Math.random().toString(36).slice(2,14),L=[];
+const thu=async(ten,u,o)=>{const t=Date.now();try{const r=await fetch(u,o);const b=(await r.text());L.push(ten+': '+r.status+' '+b.slice(0,160)+' ['+b.length+'] '+(Date.now()-t)+'ms');}catch(e){L.push(ten+': LOI '+e.name+' '+e.message+' '+(Date.now()-t)+'ms');}document.getElementById('p').textContent=L.join('\n');};
+const dai='A'.repeat(3900);
+await thu('POST ngan',T,{method:'POST',body:'xin'});
+await thu('POST no-referrer',T,{method:'POST',body:'xin',referrerPolicy:'no-referrer'});
+await thu('POST dai',T,{method:'POST',body:dai});
+await thu('PUT ngan',T,{method:'PUT',body:'xin'});
+await thu('GET publish',T+'/publish?message=xin');
+await thu('GET publish no-ref',T+'/publish?message=xin2',{referrerPolicy:'no-referrer'});
+await thu('GET publish dai',T+'/publish?message='+dai);
+await new Promise(r=>setTimeout(r,2500));
+await thu('doc latest',T+'/json?poll=1&since=latest');
+await thu('doc 12h',T+'/json?poll=1&since=12h');
+L.push('HET');document.getElementById('p').textContent=L.join('\n');})();
+</script>
