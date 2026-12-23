@@ -1,14 +1,13 @@
 {
- "ban": "2.5",
- "file": "CaiDat_GoiChotDon_2.5.exe",
- "sha256": "8ad9f097cd5e89cb920d6faa66e2c1abcd63d757e48e0644de95fffe05165a2a",
- "co": 15799296,
+ "ban": "2.6",
+ "file": "CaiDat_GoiChotDon_2.6.exe",
+ "sha256": "3354f58190acb5ad1d593a1b2a0c70aee4b0c366e7dcf2dd5c5fd1a0c1be7461",
+ "co": 15824896,
  "ngay": "2026-12-23",
  "ghi_chu": [
-  "Đăng nhập AI một lần, lưu hai bản trên máy: tắt máy, mất mạng, cập nhật đều không mất. Có lịch sử đăng nhập.",
-  "Một ô dán khóa cho mọi hãng, tự nhận ra khóa của hãng nào. Tự đổi mô hình khi hãng bỏ mô hình cũ.",
-  "Xem được gói ChatGPT đã dùng bao nhiêu, và chừa lại một phần cho bạn chat.",
-  "AI nói chuyện ghi đơn đúng hơn: nhiều màu nhiều size trong một câu, sửa số nhà, thêm món, hỏi lại khi địa chỉ thiếu.",
-  "AI không còn tự lên đơn khi khách chỉ xin hình, hỏi món khác, phàn nàn hoặc nói đã đặt rồi."
+  "Trang Dạy AI: nói chuyện trực tiếp với phần mềm bằng micro để dạy nó, như dạy nhân viên mới.",
+  "Dạy câu trả lời, giá, món mới, hết hàng, chính sách, cách nói. Phần mềm đọc lại, bạn xác nhận thì nhớ mãi và dùng ngay.",
+  "Đóng vai khách để thử rồi sửa ngay câu sai. Phần mềm tự hỏi bạn những điều nó chưa biết.",
+  "Dạy được cả qua điện thoại: AI gọi tới số của bạn."
  ]
 }
