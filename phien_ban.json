@@ -1,12 +1,13 @@
 {
- "ban": "2.0",
- "file": "CaiDat_GoiChotDon_2.0.exe",
- "sha256": "52e07bfb30054652f534bf10fa7e2a0e1936295b9951d89acdfc85982e1056e8",
- "co": 15714816,
+ "ban": "2.1",
+ "file": "CaiDat_GoiChotDon_2.1.exe",
+ "sha256": "6986fdfb0ae456aaa263069282dec929584b5076fafb985683530f8ae28ed111",
+ "co": 15747072,
  "ngay": "2026-12-23",
  "ghi_chu": [
-  "Sửa lỗi trang xem trên điện thoại bị trắng: số liệu nay đi cùng lúc qua bốn đường, một đường chạy là xem được.",
-  "Trang Xem bằng điện thoại hiện rõ từng đường gửi được hay không và vì sao.",
-  "Một phần số liệu bị lỗi không còn làm mất cả báo cáo."
+  "Bỏ khóa AI. Bộ não nói chuyện mới chạy ngay trên máy, nhớ đơn khi khách hỏi xen ngang.",
+  "Nối tổng đài ngay trong phần mềm ở trang Tổng đài, không cần cài thêm gì. Có nút gọi thử tới số của bạn.",
+  "Nút Chuẩn bị tất cả ở trang Sẵn sàng gọi: tự viết kịch bản, tìm câu trả lời, chọn giọng, tạo sẵn câu, gọi thử. Bạn đọc rồi duyệt một lần.",
+  "Thêm 9 giọng có sẵn, xem cuộc đang gọi, chuyển máy cho nhân viên, gọi lại vào buổi khác, nhóm khách nên gọi ngay."
  ]
 }
