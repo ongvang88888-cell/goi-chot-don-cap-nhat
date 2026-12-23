@@ -1,12 +1,5 @@
-<!DOCTYPE html><meta charset="utf-8"><title>thu</title><pre id="p">dang thu</pre><script>
-const L=[],ghi=x=>{L.push(x);document.getElementById('p').textContent=L.join('\n');},E=new TextEncoder(),D=new TextDecoder();
-const chu=s=>{const b=E.encode(s);return[b.length>>8,b.length&255,...b];},goi=(d,b)=>{let n=b.length,l=[];do{let x=n%128;n=n>>7;if(n)x|=128;l.push(x);}while(n);return new Uint8Array([d,...l,...b]);};
-function noi(u,ten,viec){return new Promise(ok=>{const t=Date.now();let w;try{w=new WebSocket(u,'mqtt');}catch(e){ghi(ten+' LOI '+e);return ok();}w.binaryType='arraybuffer';let xong=0;const het=x=>{if(!xong){xong=1;ghi(ten+': '+x+' '+(Date.now()-t)+'ms');try{w.close()}catch(e){}ok();}};
-w.onopen=()=>w.send(goi(0x10,[...chu('MQTT'),4,2,0,60,...chu('gcdthu'+Math.random().toString(36).slice(2,12))]));w.onerror=()=>het('loi noi');w.onclose=e=>het('dong '+e.code);setTimeout(()=>het('qua gio'),9000);
-w.onmessage=m=>{const b=new Uint8Array(m.data);viec(b,w,het);};});}
-(async()=>{for(const [ten,u] of [['hivemq','wss://broker.hivemq.com:8884/mqtt'],['emqx','wss://broker.emqx.io:8084/mqtt'],['mosquitto','wss://test.mosquitto.org:8081/mqtt']]){
-const T='gcd/thu'+Math.random().toString(36).slice(2,14)+'/s',dai='B'.repeat(3900);
-await noi(u,ten+' gui',(b,w,het)=>{if(b[0]===0x20){if(b[3])return het('tu choi '+b[3]);w.send(goi(0x33,[...chu(T),0,7,...E.encode(dai)]));}else if(b[0]===0x40)het('da nhan');});
-await noi(u,ten+' doc lai',(b,w,het)=>{if(b[0]===0x20)w.send(goi(0x82,[0,1,...chu(T),0]));else if((b[0]&0xf0)===0x30)het('giu lai '+b.length+' byte retain='+(b[0]&1));});}
-ghi('HET');})();
+<!DOCTYPE html><meta charset=utf-8><pre id=o></pre><script>
+const o=document.getElementById('o'),g=x=>o.textContent+=x+'\n';
+const t=(l,p)=>{const d=performance.now();let w;try{w=p?new WebSocket(l,p):new WebSocket(l)}catch(e){g(l+' nem '+e);return}w.onopen=()=>g(l+' MO '+Math.round(performance.now()-d)+'ms');w.onclose=e=>g(l+' DONG '+e.code+' '+Math.round(performance.now()-d)+'ms')};
+t('wss://ntfy.sh/gcdthu123/ws');t('wss://broker.hivemq.com:8884/mqtt','mqtt');t('wss://broker.emqx.io:8084/mqtt','mqtt');t('wss://mqtt.eclipseprojects.io/mqtt','mqtt');t('wss://test.mosquitto.org/mqtt','mqtt');t('wss://echo.websocket.org');
 </script>
