@@ -1,12 +1,13 @@
 {
- "ban": "2.3",
- "file": "CaiDat_GoiChotDon_2.3.exe",
- "sha256": "ca183079ff4be0ae6106f79d50144f2b747a66499ad0d511b27d66c4aab4af34",
- "co": 15776256,
+ "ban": "2.4",
+ "file": "CaiDat_GoiChotDon_2.4.exe",
+ "sha256": "3d2b1e7c33f47ec6287c237f021392c7a48f04cc67f30bb74374fbdc9326500d",
+ "co": 15789568,
  "ngay": "2026-12-23",
  "ghi_chu": [
-  "Đăng nhập bằng gói ChatGPT đang có để dạy phần mềm, không cần khóa API.",
-  "Dùng bất kỳ trang chat nào (ChatGPT, Gemini, Claude, Copilot, Grok) bằng cách chép dán.",
-  "Đăng nhập OpenRouter bằng một nút, không phải chép khóa."
+  "Tự học liên tục: học tới trần của từng nguồn AI, nghỉ, có lượt mới thì tự học tiếp.",
+  "Các nguồn chấm chéo câu của nhau. Học xong mà hiểu kém đi thì tự quên phần đó.",
+  "Nguồn có thể trừ tiền chỉ chạy trong số lượt mỗi tháng bạn đặt.",
+  "Xem được số lượt đã dùng, lần chạm trần và mức hiểu đúng câu lạ theo ngày."
  ]
 }
