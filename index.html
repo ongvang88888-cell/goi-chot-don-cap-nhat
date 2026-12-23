@@ -2,7 +2,7 @@
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gọi Chốt Đơn: tiến độ</title>
 <meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0c3b2e"><meta name="apple-mobile-web-app-title" content="Gọi Chốt Đơn">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src https://ntfy.sh http://127.0.0.1:*; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src https://ntfy.sh wss://broker.hivemq.com:8884 wss://broker.emqx.io:8084 wss://public.cloud.shiftr.io http://127.0.0.1:* ws://127.0.0.1:*; base-uri 'none'; form-action 'none'">
 <style>
 :root{--ban:#0b6b4f;--nhat:#e2f0ea;--cam:#c96a00;--chu:#1d2320;--mo:#59645f;--nen:#f3f5f4;--mat:#fff;--ke:#d8dfdb;--do:#b3261e;--donhat:#fde8e6;--vang:#fff3cf;--vangchu:#6b4800;--ranh:#dfe6e2;color-scheme:light dark}
 @media (prefers-color-scheme:dark){:root{--ban:#46b48f;--nhat:#17352b;--cam:#f0a04b;--chu:#e8edea;--mo:#a3afa9;--nen:#121715;--mat:#1b2220;--ke:#313b37;--do:#ff8a80;--donhat:#3b1d1b;--vang:#3a2f10;--vangchu:#f5d98a;--ranh:#2a3330}}
@@ -37,10 +37,13 @@ const hoa = s => s[0].toUpperCase() + s.slice(1);
 // ---- Khóa nằm sau dấu #, trình duyệt không gửi phần này cho ai ----
 const h = new URLSearchParams(location.hash.slice(1)); let ma = h.get('k');
 try { if (ma) localStorage.setItem('gcd', ma); else ma = localStorage.getItem('gcd'); } catch (e) {}
-const TRAM = /^(127\.0\.0\.1|localhost)$/.test(location.hostname) && h.get('tram') || 'https://ntfy.sh', E = new TextEncoder();
+const THU = /^(127\.0\.0\.1|localhost)$/.test(location.hostname), TRAM = THU && h.get('tram') || 'https://ntfy.sh', E = new TextEncoder();
 const kh = b => crypto.subtle.importKey('raw', b, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']), ky = async (k, b) => new Uint8Array(await crypto.subtle.sign('HMAC', k, b)), hex = b => [...b].map(x => x.toString(16).padStart(2, '0')).join('');
-let K = null, D = null, cuoi = null, luong = null, mang = true, choTu = 0;
-async function taoKhoa() { const g = await kh(E.encode(ma)), f = t => ky(g, E.encode(t)); K = { kenh: 'gcd-' + hex(await f('kenh')).slice(0, 40), hoi: 'gcd-' + hex(await f('hoi')).slice(0, 40), ma: await kh(await f('ma hoa')), dau: await kh(await f('dong dau')) }; }
+const MAY = THU && h.get('ws') ? h.get('ws').split(',').map((x, i) => ['Trạm ' + (i + 1), x]) : [['HiveMQ', 'wss://broker.hivemq.com:8884/mqtt'], ['EMQX', 'wss://broker.emqx.io:8084/mqtt'], ['shiftr', 'wss://public.cloud.shiftr.io/', 'public', 'public']];
+const duong = {}, day = {}; // duong: tình trạng từng đường nhận: 'ok', 'noi' (đang nối), 'loi'
+let K = null, D = null, vua = '', luong = null, choTu = 0, loiVe = '';
+const mang = () => !Object.keys(duong).length || Object.values(duong).some(x => x !== 'loi');
+async function taoKhoa() { const g = await kh(E.encode(ma)), f = t => ky(g, E.encode(t)); K = { kenh: 'gcd-' + hex(await f('kenh')).slice(0, 40), hoi: 'gcd/' + hex(await f('hoi')).slice(0, 40) + '/h', so: 'gcd/' + hex(await f('so')).slice(0, 40) + '/s', ma: await kh(await f('ma hoa')), dau: await kh(await f('dong dau')) }; }
 async function moGoi(s) {
   const b = Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)), n = b.slice(0, 12), dau = hex(b.slice(12, 28)), c = b.slice(28), du = new Uint8Array(12 + c.length); du.set(n); du.set(c, 12);
   if (hex(await ky(K.dau, du)).slice(0, 32) !== dau) throw Error('sai dấu');
@@ -48,29 +51,60 @@ async function moGoi(s) {
   for (let i = 0; i * 32 < c.length; i++) { new DataView(x.buffer).setUint32(12, i); const d = await ky(K.ma, x); for (let j = 0; j < 32 && i * 32 + j < c.length; j++) c[i * 32 + j] ^= d[j]; }
   return JSON.parse(await new Response(new Blob([c]).stream().pipeThrough(new DecompressionStream('deflate'))).text());
 }
-async function nhan(m) { if (m.event !== 'message') return; try { const d = await moGoi(m.message); cuoi = m.id; if (!D || d.t >= D.t) { D = d; choTu = 0; ve(); } } catch (e) { /* tin lạ, không phải của máy này */ } }
-
-async function tai() {
-  try { const r = await fetch(`${TRAM}/${K.kenh}/json?poll=1&since=latest`, { cache: 'no-store' }); if (!r.ok) throw Error(r.status); mang = true; for (const d of (await r.text()).split('\n')) if (d.trim()) await nhan(JSON.parse(d)); } catch (e) { mang = false; }
-  dauTrang(); if (!D) ve();
+async function nhan(s) {
+  if (!s || s === vua) return; let d; try { d = await moGoi(s); } catch (e) { return; } // tin lạ, không phải của máy này
+  if (D && d.t < D.t) return; vua = s; D = { ...MAUD, ...d }; choTu = 0; ve();
 }
-function nghe() { if (luong) luong.close(); luong = new EventSource(`${TRAM}/${K.kenh}/sse`); luong.onmessage = e => { mang = true; nhan(JSON.parse(e.data)); }; luong.onopen = () => { mang = true; dauTrang(); }; }
-let hoiLuc = 0;
+function doi(t, x) { if (duong[t] === x) return; duong[t] = x; if (D) dauTrang(); else ve(); }
+
+// ---- Đường 1, 2: trạm MQTT qua WebSocket, trạm giữ sẵn bảng mới nhất ----
+const chu = t => { const b = E.encode(t); return [b.length >> 8, b.length & 255, ...b]; };
+function goi(dau, than) { const d = []; let n = than.length; do { const x = n % 128; n = n >> 7; d.push(n ? x | 128 : x); } while (n); return new Uint8Array([dau, ...d, ...than]); }
+function noi(tram) {
+  const [ten, link, ...nguoi] = tram;
+  const o = day[ten] = day[ten] || { lui: 2000 }; clearTimeout(o.hen); if (o.ws) { o.ws.onclose = null; o.ws.close(); } clearInterval(o.nhip); o.san = false; if (duong[ten] !== 'loi') doi(ten, 'noi');
+  const hong = () => { if (o.ws !== ws) return; o.ws = null; o.san = false; clearInterval(o.nhip); clearTimeout(o.qua); doi(ten, 'loi'); if (!document.hidden) o.hen = setTimeout(() => noi(tram), o.lui); o.lui = Math.min(o.lui * 2, 60000); };
+  let ws, dem = new Uint8Array(0); try { ws = o.ws = new WebSocket(link, 'mqtt'); } catch (e) { doi(ten, 'loi'); return; }
+  ws.binaryType = 'arraybuffer'; ws.onclose = hong; o.qua = setTimeout(() => { ws.onclose = null; ws.close(); hong(); }, 15000);
+  ws.onopen = () => ws.send(goi(16, [...chu('MQTT'), 4, nguoi.length ? 194 : 2, 0, 60, ...chu('gcd' + hex(crypto.getRandomValues(new Uint8Array(8)))), ...nguoi.flatMap(chu)]));
+  ws.onmessage = e => {
+    const c = new Uint8Array(dem.length + e.data.byteLength); c.set(dem); c.set(new Uint8Array(e.data), dem.length); dem = c;
+    for (;;) {
+      let n = 0, i = 1, mu = 1, x = 128; while (x & 128) { if (i >= dem.length || i > 4) return; x = dem[i++]; n += (x & 127) * mu; mu *= 128; }
+      if (dem.length < i + n) return; const d = dem[0], t = dem.slice(i, i + n); dem = dem.slice(i + n);
+      if (d >> 4 === 2) { if (t[1]) { ws.close(); return; } ws.send(goi(130, [0, 1, ...chu(K.so), 0])); o.nhip = setInterval(() => ws.send(new Uint8Array([192, 0])), 40000); }
+      else if (d >> 4 === 9) { clearTimeout(o.qua); if (t[2] === 128) { ws.close(); return; } o.san = true; o.lui = 2000; doi(ten, 'ok'); hoi(); }
+      else if (d >> 4 === 3) nhan(new TextDecoder().decode(t.slice(2 + (t[0] << 8 | t[1]) + (d & 6 ? 2 : 0))));
+    }
+  };
+}
+// ---- Đường 3: ntfy, chỉ đọc ----
+async function tai() {
+  try { const r = await fetch(`${TRAM}/${K.kenh}/json?poll=1&since=latest`, { cache: 'no-store' }); if (!r.ok) throw Error(r.status); doi('ntfy', 'ok'); for (const d of (await r.text()).split('\n')) if (d.trim()) { const m = JSON.parse(d); if (m.event === 'message') await nhan(m.message); } } catch (e) { doi('ntfy', 'loi'); }
+}
+function nghe() { if (luong) luong.close(); luong = new EventSource(`${TRAM}/${K.kenh}/sse`); luong.onmessage = e => { const m = JSON.parse(e.data); if (m.event === 'message') nhan(m.message); }; }
+function moHet() { MAY.forEach(noi); tai(); nghe(); }
+
+// Nhắn máy gửi số mới: nhắn qua mọi trạm đang nối, máy chỉ nhận một lần
+let hoiLuc = 0, tinHoi = null;
 async function hoi(tay) {
-  if (Date.now() - hoiLuc < 20000) return; hoiLuc = Date.now(); if (tay) { $('hoi').disabled = true; $('hoi').textContent = 'Đang hỏi máy…'; setTimeout(() => { $('hoi').disabled = false; $('hoi').textContent = 'Cập nhật'; }, 20000); }
-  const t = Math.floor(Date.now() / 1000); choTu = choTu || Date.now();
-  try { await fetch(`${TRAM}/${K.hoi}`, { method: 'POST', body: t + '.' + hex(await ky(K.dau, E.encode('hoi' + t))).slice(0, 32) }); } catch (e) { mang = false; dauTrang(); }
+  const nay = Date.now(), san = Object.values(day).filter(o => o.san);
+  if (tay) { $('hoi').disabled = true; $('hoi').textContent = 'Đang hỏi máy…'; setTimeout(() => { $('hoi').disabled = false; $('hoi').textContent = 'Cập nhật'; }, 8000); if (!san.length) moHet(); }
+  if (!san.length) return;
+  if (!tinHoi || nay - hoiLuc > 6000) { hoiLuc = nay; const t = Math.floor(nay / 1000); tinHoi = t + '.' + hex(await ky(K.dau, E.encode('hoi' + t))).slice(0, 32); }
+  choTu = choTu || nay; for (const o of san) if (o.da !== tinHoi) { o.da = tinHoi; try { o.ws.send(goi(48, [...chu(K.hoi), ...E.encode(tinHoi)])); } catch (e) { /* đứt đúng lúc gửi: lần nối lại sẽ hỏi */ } }
 }
 
 // ---- Vẽ ----
 function dauTrang() {
-  const t = $('tt'), l = $('luc'); if (!D) { t.textContent = mang ? 'Chưa có số liệu' : 'Không có mạng'; l.textContent = ''; return; }
-  const cu = Date.now() / 1000 - D.t, chay = D.viec.filter(v => v[1] === 'chay').length, matLien = !D.tat && cu > (chay ? 1500 : 4500);
+  const t = $('tt'), l = $('luc'); if (!D) { t.textContent = !mang() ? 'Không có mạng' : Object.values(duong).includes('noi') ? 'Đang kết nối…' : 'Chưa có số liệu'; l.textContent = ''; $('hoi').hidden = !mang(); return; }
+  const cu = Date.now() / 1000 - D.t, chay = D.viec.filter(v => v[1] === 'chay').length, matLien = !D.tat && cu > (chay ? 900 : 4500);
   t.textContent = D.tat ? 'Phần mềm đã đóng' : matLien ? 'Mất liên lạc với máy' : D.goi ? 'Đang gọi khách' : chay ? `Đang chạy ${chay} việc` : 'Đang rảnh';
-  l.textContent = (cu < 60 ? 'Số mới nhất, vừa xong' : `Số liệu cách đây ${lau(cu)}`) + (mang ? '' : '. Điện thoại đang mất mạng');
+  l.textContent = (cu < 60 ? 'Số mới nhất, vừa xong' : `Số liệu cách đây ${lau(cu)}`) + (mang() ? '' : '. Điện thoại đang mất mạng');
   $('hoi').hidden = false;
   const b = $('canh'); if (b) { const im = choTu && Date.now() - choTu > 60000; b.hidden = !(matLien || im && !D.tat); b.textContent = matLien ? 'Máy tính có thể đang tắt, ngủ hoặc mất mạng. Số dưới đây là lần gửi cuối cùng.' : 'Đã hỏi mà máy chưa trả lời. Số dưới đây có thể chưa phải mới nhất.'; }
 }
+const MAUD = { ban: '', shop: '', viec: [], tai: [], pt: [0, 0, 0, 0, 0, 0], kq: {}, ngay: [], tc: [], nv: [], th: [0, 0, []], san: [], gb: 999 };
 const MAU = { chot: ['Chốt được', 'var(--ban)'], hen: ['Hẹn lại', 'var(--cam)'], khong: ['Không chốt', 'var(--mo)'], khong_ro: ['Không rõ kết quả', 'var(--ke)'], chua: ['Chưa phân tích', 'var(--ranh)'] };
 function viec(v) {
   const [ten, tt, buoc, xong, tong, con, may, loi] = v, d = el('div', 'viec', el('b', '', hoa(ten)));
@@ -80,8 +114,13 @@ function viec(v) {
 }
 const khoi = (t, ...x) => el('section', '', el('h2', '', t), ...x);
 function bang(dau, ds) { return el('table', '', el('thead', '', el('tr', '', dau.map(x => el('th', '', x)))), el('tbody', '', ds.map(r => el('tr', '', r.map(x => el('td', '', x)))))); }
-function ve() {
-  const m = $('m'); if (!D) { dauTrang(); m.replaceChildren(el('div', 'trong', el('h2', '', mang ? 'Máy tính chưa gửi số liệu' : 'Không kết nối được'), el('p', '', mang ? 'Mở phần mềm trên máy tính, vào Xem bằng điện thoại và bấm Gửi ngay để thử. Nếu bạn vừa đổi link thì quét lại mã mới. Số cũ hơn 12 giờ sẽ tự mất.' : 'Kiểm tra mạng của điện thoại rồi mở lại trang này.'))); $('hoi').hidden = !mang; return; }
+function duongDi() { return el('p', 'chan', 'Đường nhận số liệu: ' + Object.entries(duong).map(([t, x]) => `${t} ${x === 'ok' ? '✓' : x === 'noi' ? 'đang nối' : '✕'}`).join(', ') + '.'); }
+function ve() { try { veHet(); loiVe = ''; } catch (e) { loiVe = String(e && e.message || e); $('m').replaceChildren(el('div', 'bao loi', 'Trang đã nhận số liệu nhưng không vẽ được. Chụp màn hình này gửi lại để sửa: ' + loiVe)); } }
+function veHet() {
+  const m = $('m'); if (!D) {
+    dauTrang(); const dang = Object.values(duong).includes('noi');
+    m.replaceChildren(el('div', 'trong', el('h2', '', dang ? 'Đang tìm máy tính của bạn' : mang() ? 'Máy tính chưa gửi số liệu' : 'Không kết nối được'), mang() ? dang ? el('p', '', 'Chờ vài giây.') : el('ul', '', ['Phần mềm trên máy tính phải là bản 2.0 trở lên. Bấm Nâng cấp bản mới nhất nếu chưa có.', 'Vào Xem bằng điện thoại trên máy tính, bấm Gửi ngay để thử và xem đường gửi nào báo ✓.', 'Nếu vừa đổi link thì quét lại mã mới.'].map((x, i) => el('li', '', el('b', '', i + 1), x))) : el('p', '', 'Kiểm tra mạng của điện thoại rồi mở lại trang này.')), duongDi()); return;
+  }
   $('ten').textContent = 'Gọi Chốt Đơn' + (D.shop ? ', ' + D.shop : ''); const x = [], [chep, gio, ptich, giong, nho, loi] = D.pt, co = D.tai.reduce((a, t) => a + t[2], 0), cuoc = D.tai.reduce((a, t) => a + t[1], 0), tong = Math.max(co, chep + loi, 1);
   const cb = el('div', 'bao'); cb.id = 'canh'; cb.hidden = true; x.push(cb);
   const dn = D.tai.filter(t => t[3]).map(t => t[0]); if (dn.length) x.push(el('div', 'bao', `ITY đã đăng xuất tài khoản ${dn.join(', ')}. Đăng nhập lại trên máy tính thì cuộc mới mới về tiếp.`));
@@ -95,17 +134,18 @@ function ve() {
   if (D.nv.length) x.push(khoi('Theo nhân viên', bang(['Tài khoản', 'Đã chép', 'Biết kết quả', 'Chốt'], D.nv.map(n => [n[0], so(n[1]), so(n[2]), so(n[3])])), D.bot ? el('p', 'mo', 'Danh sách đã rút gọn, xem đủ trên máy tính.') : null));
   if (D.th[2].length) x.push(khoi('Khách hay hỏi', bang(['Tình huống', 'Số cuộc', 'Chốt'], D.th[2].map(t => [t[0] + (t[4] ? ' ✓' : ''), so(t[1]), t[2] ? `${so(t[3])} / ${so(t[2])}` : '–'])), el('p', 'mo', `✓ là đã có câu trả lời được duyệt. Đang dùng ${D.th[0]} trên ${D.th[1]} tình huống. Cột Chốt chỉ tính cuộc biết kết quả.`)));
   if (D.san.length) x.push(khoi('Chuẩn bị cho AI gọi khách', el('ul', '', D.san.map(([t, o]) => el('li', o ? '' : 'chua', el('b', '', o ? '✓' : '✕'), t)))));
-  x.push(el('p', 'chan', `Bản ${D.ban}. Ổ cứng còn ${so(D.gb)} GB. Trang này chỉ xem, không điều khiển được máy tính.`)); const y = scrollY; m.replaceChildren(...x); scrollTo(0, y); dauTrang();
+  if (D.hong) x.push(el('div', 'bao', `Máy tính chưa đọc được phần: ${D.hong.join(', ')}. Các số khác vẫn đúng.`));
+  x.push(duongDi(), el('p', 'chan', `Bản ${D.ban}. Ổ cứng còn ${so(D.gb)} GB. Trang này chỉ xem, không điều khiển được máy tính.`)); const y = scrollY; m.replaceChildren(...x); scrollTo(0, y); dauTrang();
 }
 
 (async () => {
   if (!ma || !/^[\w-]{20,}$/.test(ma)) { $('tt').textContent = 'Chưa có link riêng'; $('m').append(el('div', 'trong', el('h2', '', 'Quét mã trên máy tính'), el('p', '', 'Mở phần mềm Gọi Chốt Đơn, vào Xem bằng điện thoại, bật lên rồi quét mã QR bằng camera điện thoại.'))); return; }
   if (!window.crypto?.subtle || !window.DecompressionStream) { $('tt').textContent = 'Trình duyệt quá cũ'; $('m').append(el('div', 'trong', el('p', '', 'Cập nhật điện thoại hoặc mở link bằng Chrome mới. iPhone cần iOS 16.4 trở lên.'))); return; }
-  await taoKhoa(); await tai(); nghe(); hoi(); $('hoi').onclick = () => hoi(1);
+  await taoKhoa(); moHet(); $('hoi').onclick = () => hoi(1);
   let mo = Date.now(); setInterval(dauTrang, 10000);
   setInterval(() => { if (!document.hidden && Date.now() - hoiLuc > (Date.now() - mo < 600000 ? 60000 : 300000)) hoi(); }, 5000);
-  document.addEventListener('visibilitychange', async () => { if (document.hidden) return; mo = Date.now(); await tai(); nghe(); hoi(); });
-  addEventListener('online', () => { tai(); nghe(); }); addEventListener('hashchange', () => location.reload());
+  document.addEventListener('visibilitychange', () => { if (document.hidden) return; mo = Date.now(); moHet(); });
+  addEventListener('online', moHet); addEventListener('hashchange', () => location.reload());
 })();
 })();
 </script></body></html>

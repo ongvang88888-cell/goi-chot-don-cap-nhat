@@ -1,11 +1,12 @@
 {
- "ban": "1.9",
- "file": "CaiDat_GoiChotDon_1.9.exe",
- "sha256": "986e32f34f46d28f31566f5764c9362aa081bd02155a796b0ee9c047c0719792",
- "co": 15709184,
+ "ban": "2.0",
+ "file": "CaiDat_GoiChotDon_2.0.exe",
+ "sha256": "52e07bfb30054652f534bf10fa7e2a0e1936295b9951d89acdfc85982e1056e8",
+ "co": 15714816,
  "ngay": "2026-12-23",
  "ghi_chu": [
-  "Xem tiến độ và kết quả bằng điện thoại ở bất cứ đâu: vào Xem bằng điện thoại, bật rồi quét mã.",
-  "Số liệu được mã hóa trước khi gửi, không gửi ghi âm, lời thoại hay số điện thoại."
+  "Sửa lỗi trang xem trên điện thoại bị trắng: số liệu nay đi cùng lúc qua bốn đường, một đường chạy là xem được.",
+  "Trang Xem bằng điện thoại hiện rõ từng đường gửi được hay không và vì sao.",
+  "Một phần số liệu bị lỗi không còn làm mất cả báo cáo."
  ]
 }
