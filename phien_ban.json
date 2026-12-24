@@ -1,14 +1,14 @@
 {
- "ban": "3.8",
- "file": "CaiDat_GoiChotDon_3.8.exe",
- "sha256": "3d7946a1a715fbc4802a4399166c2891b2a955b1ebfb5d56ddb7167dc937c132",
- "co": 15937024,
+ "ban": "3.9",
+ "file": "CaiDat_GoiChotDon_3.9.exe",
+ "sha256": "ddd837582acb6f5e5addb90b2bbfe6ad9e595660b1dbbafe83795a074ec290e6",
+ "co": 15948800,
  "ngay": "2026-12-24",
  "ghi_chu": [
-  "Sửa lỗi dừng vì 8 ghi âm liền không chép được: máy nghe dùng ít hơn một nửa bộ nhớ và chạy nhanh hơn.",
-  "Máy tính thiếu bộ nhớ thì phần mềm nghỉ rồi tự chép tiếp, không bỏ sót và không ghi oan cuộc nào là hỏng.",
-  "Rút ổ đĩa, mất ổ mạng hay file mô hình hỏng: báo đúng nguyên nhân và tự làm lại.",
-  "Các cuộc trước đây bị ghi là hỏng vì máy nghe sập sẽ được chép lại.",
-  "Phần mềm tự cài bản mới khi máy không ai dùng 10 phút, không cần tắt mở lại."
+  "AI không còn cúp máy khi khách đang hỏi hoặc chỉ nói câu có chữ \"không\".",
+  "Mỗi sản phẩm có thêm phần Hồ sơ trong Cài đặt: AI dùng để trả lời khách hỏi về cách trồng, thời gian, nảy mầm, xuất xứ và nhiều điều khác.",
+  "Phần mềm chỉ ra câu khách hay hỏi mà hồ sơ chưa trả lời được, và cho hỏi thử ngay.",
+  "Hiểu đúng \"nửa chục\", \"chục rưỡi\", \"mười hai gói\", \"một gói này một gói kia\", \"mỗi loại một gói\".",
+  "Khách hỏi \"em là máy hay người\" thì luôn trả lời rõ là trợ lý tự động."
  ]
 }
