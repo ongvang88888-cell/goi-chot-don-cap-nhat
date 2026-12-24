@@ -1,14 +1,14 @@
 {
- "ban": "3.7",
- "file": "CaiDat_GoiChotDon_3.7.exe",
- "sha256": "dccf07b82cf8408d7d8446b19a9c887ef17c88d34ea02656b866fa3f0c795790",
- "co": 15933952,
+ "ban": "3.8",
+ "file": "CaiDat_GoiChotDon_3.8.exe",
+ "sha256": "3d7946a1a715fbc4802a4399166c2891b2a955b1ebfb5d56ddb7167dc937c132",
+ "co": 15937024,
  "ngay": "2026-12-24",
  "ghi_chu": [
-  "Trang mới Nghe AI nói chuyện: nghe AI tiếp khách giả, hoặc tự nói chuyện với AI qua micro. Câu nào chưa hay thì sửa ngay tại chỗ.",
-  "AI trên máy (Ollama) đọc kỹ các cuộc chưa rõ kết quả, sau khi đã qua bài thử trên các cuộc biết chắc.",
-  "Đang chép lời kho lớn vẫn học lại được câu nào giúp chốt đơn, không chờ tới khi chép hết.",
-  "AI viết lại câu hay của nhân viên để bạn chọn ở trang Tình huống.",
-  "Sửa lỗi ghi sai tên khách như Lan, Lam, Lành và lỗi tưởng khách đặt mua khi khách chỉ kể chuyện."
+  "Sửa lỗi dừng vì 8 ghi âm liền không chép được: máy nghe dùng ít hơn một nửa bộ nhớ và chạy nhanh hơn.",
+  "Máy tính thiếu bộ nhớ thì phần mềm nghỉ rồi tự chép tiếp, không bỏ sót và không ghi oan cuộc nào là hỏng.",
+  "Rút ổ đĩa, mất ổ mạng hay file mô hình hỏng: báo đúng nguyên nhân và tự làm lại.",
+  "Các cuộc trước đây bị ghi là hỏng vì máy nghe sập sẽ được chép lại.",
+  "Phần mềm tự cài bản mới khi máy không ai dùng 10 phút, không cần tắt mở lại."
  ]
 }

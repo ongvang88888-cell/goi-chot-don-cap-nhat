@@ -108,9 +108,11 @@ function dauTrang() {
 }
 const MAUD = { ban: '', shop: '', viec: [], tai: [], pt: [0, 0, 0, 0, 0, 0], kq: {}, ngay: [], tc: [], nv: [], th: [0, 0, []], hoc: null, san: [], gb: 999 };
 const MAU = { chot: ['Chốt được', 'var(--ban)'], hen: ['Hẹn lại', 'var(--cam)'], khong: ['Không chốt', 'var(--mo)'], khong_ro: ['Không rõ kết quả', 'var(--ke)'], chua: ['Chưa phân tích', 'var(--ranh)'] };
+const banSo = b => String(b || 0).split('.').reduce((t, x, i) => t + (+x || 0) / 1000 ** i, 0);
 function viec(v) {
-  const [ten, tt, buoc, xong, tong, con, may, loi] = v, d = el('div', 'viec', el('b', '', hoa(ten)));
+  const [ten0, tt, buoc, xong, tong, con, may, loi] = v, ten = { hoc_lien: 'tự học từ AI trên mạng', hoc_may: 'tự học từ AI trên máy' }[ten0] || ten0, d = el('div', 'viec', el('b', '', hoa(ten)));
   if (tt === 'chay') { if (tong) d.append(el('div', '', el('span', 'lon', pt(xong, tong) + '%'), ' ', el('span', 'mo', `${so(xong)} / ${so(tong)}`)), th(100 * xong / tong)); d.append(el('div', 'mo', (buoc || 'Đang chuẩn bị') + (con ? `, còn khoảng ${lau(con * 60)}` : ''))); if (may) d.append(el('div', 'mo', 'Chạy bằng: ' + may)); }
+  else if (tt === 'loi' && /không chép được/.test(loi) && banSo(D.ban) < banSo('3.8')) d.append(el('div', 'loi', `Chép lời bị dừng vì máy tính thiếu bộ nhớ. Lỗi này đã sửa ở bản 3.8, máy đang dùng bản ${D.ban}.`), el('div', '', 'Trên máy tính: bấm “Nâng cấp bản mới nhất” ở góc dưới bên trái, chờ tải xong rồi bấm “Cài bản … ngay”. Cài xong phần mềm tự chép tiếp, không mất gì.'));
   else d.append(tt === 'loi' ? el('div', 'loi', loi || 'Việc này bị lỗi. Xem trên máy tính.') : el('div', 'mo', tt === 'dung' ? 'Đã dừng' : 'Đã xong'));
   return d;
 }
