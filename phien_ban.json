@@ -1,12 +1,13 @@
 {
- "ban": "3.4",
- "file": "CaiDat_GoiChotDon_3.4.exe",
- "sha256": "37560e44c3e0d71986d6104ae8bebe44a5a9352b284f8b0b05471401b65d7e75",
- "co": 15901184,
+ "ban": "3.5",
+ "file": "CaiDat_GoiChotDon_3.5.exe",
+ "sha256": "de7e1a055c2711ae5061b1367453a033a865356316dcc875f81fe37f58adad05",
+ "co": 15902720,
  "ngay": "2026-12-24",
  "ghi_chu": [
-  "Trang xem bằng điện thoại hiện chi tiết đã học được gì từ AI: từng bài, từng điều, từng nguồn.",
-  "Trang Tiến trình có thêm mục Vừa học được gì.",
-  "Câu lấy từ khách thật không gửi ra khỏi máy, chỉ gửi câu ví dụ do AI viết."
+  "Sửa lỗi xử lý tự động dừng hẳn khi máy nghe tự tắt: bớt luồng, làm lại, rồi tự chạy lại.",
+  "Tắt máy hay cập nhật khi đang chép lời thì mở lại là tự làm tiếp.",
+  "Trang xem bằng điện thoại hiện chi tiết đã học được gì từ AI.",
+  "Trang Tiến trình có thêm mục Vừa học được gì."
  ]
 }
