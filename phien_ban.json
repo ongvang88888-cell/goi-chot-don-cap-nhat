@@ -1,14 +1,14 @@
 {
- "ban": "3.6",
- "file": "CaiDat_GoiChotDon_3.6.exe",
- "sha256": "07745e12b8f440e7338202019e34407ab1dccd4b179880ff2e2327002a136014",
- "co": 15913472,
+ "ban": "3.7",
+ "file": "CaiDat_GoiChotDon_3.7.exe",
+ "sha256": "dccf07b82cf8408d7d8446b19a9c887ef17c88d34ea02656b866fa3f0c795790",
+ "co": 15933952,
  "ngay": "2026-12-24",
  "ghi_chu": [
-  "AI đáp nhanh hơn khi khách nói trọn ý, và biết chờ khi khách đọc dở địa chỉ.",
-  "Khách ừ, dạ thì AI nói tiếp; khách chen lời thật thì AI im ngay.",
-  "Gọi đúng chị hay anh theo cách khách tự xưng, không lặp nguyên văn một câu.",
-  "Câu lạ được AI chạy trên máy (Ollama) đoán ý, trả lời bằng câu shop đã duyệt.",
-  "Sau nâng cấp, chạy lại Tạo sẵn câu nói để có bản gọi chị, gọi anh."
+  "Trang mới Nghe AI nói chuyện: nghe AI tiếp khách giả, hoặc tự nói chuyện với AI qua micro. Câu nào chưa hay thì sửa ngay tại chỗ.",
+  "AI trên máy (Ollama) đọc kỹ các cuộc chưa rõ kết quả, sau khi đã qua bài thử trên các cuộc biết chắc.",
+  "Đang chép lời kho lớn vẫn học lại được câu nào giúp chốt đơn, không chờ tới khi chép hết.",
+  "AI viết lại câu hay của nhân viên để bạn chọn ở trang Tình huống.",
+  "Sửa lỗi ghi sai tên khách như Lan, Lam, Lành và lỗi tưởng khách đặt mua khi khách chỉ kể chuyện."
  ]
 }
