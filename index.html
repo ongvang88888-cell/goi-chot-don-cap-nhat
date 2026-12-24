@@ -22,6 +22,9 @@ section{background:var(--mat);border:1px solid var(--ke);border-radius:12px;padd
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}th{font-weight:600;color:var(--mo);font-size:13.5px;text-align:right;padding:0 0 6px 8px;vertical-align:bottom}td{text-align:right;padding:9px 0 9px 8px;border-top:1px solid var(--ke)}th:first-child,td:first-child{text-align:left;padding-left:0;overflow-wrap:anywhere}
 ul{list-style:none;margin:0;padding:0}li{padding:8px 0;border-top:1px solid var(--ke);display:flex;gap:10px}li:first-child{border:0;padding-top:0}li:last-child{padding-bottom:0}li b{color:var(--ban);width:18px;flex:none}li.chua b{color:var(--do)}
 .viec .hang b{flex:1}.viec .hang span{flex:none}details{border-top:1px solid var(--ke);margin-top:12px;padding-top:4px}summary{cursor:pointer;color:var(--ban);font-weight:600;min-height:44px;display:flex;align-items:center}section p{margin:12px 0 0}
+.the{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:14px 12px 0;padding:4px;background:var(--ranh);border-radius:11px}.the button{border:0;color:var(--chu);border-radius:8px;padding:8px}.the button[aria-pressed=true]{background:var(--mat);color:var(--ban)}
+.nh{flex:none;font-size:13.5px;font-weight:600;border-radius:6px;padding:2px 8px;background:var(--nhat);color:var(--ban)}.nh.v{background:var(--vang);color:var(--vangchu)}.nh.d{background:var(--donhat);color:var(--do)}.nh.x{background:var(--ranh);color:var(--mo)}
+.viec .hang{align-items:baseline}.viec p{margin:6px 0 0}.bac{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:14px 0 10px}.bac i{height:10px;border-radius:5px;background:var(--ranh)}.bac i.co{background:var(--ban)}.bac i.nua{background:linear-gradient(90deg,var(--ban) 50%,var(--ranh) 50%)}
 .trong{padding:36px 22px}.trong h2{font-size:21px}.chan{color:var(--mo);font-size:13.5px;margin:18px 18px 0}
 </style></head><body>
 <header><div style="max-width:720px;margin:0 auto"><div class="hang"><h1 id="ten">Gọi Chốt Đơn</h1></div><div class="hang"><div><div class="tt" id="tt" role="status">Đang kết nối…</div><div class="luc" id="luc"></div></div><button id="hoi" type="button" hidden>Cập nhật</button></div></div></header>
@@ -136,6 +139,66 @@ function phanHoc(h) {
   if (h.th.length) x.push(khoi('AI đã dạy về điều gì', ...dai('th', h.th, 8, ds => ds.map(([ten, n, tl, hieu]) => el('div', 'viec', el('div', 'hang', el('b', '', ten), el('span', '', so(n) + ' câu')), el('div', 'mo', hoa(TL[tl] || '') + (hieu && hieu[1] >= 4 ? `. Hiểu đúng ${hieu[0]} trên ${hieu[1]} câu thử` : '') + '.'))))));
   return x;
 }
+// ---- Đánh giá ----
+// Số đo trong phòng thử: chỉ sửa khi đo lại. Số từ máy của bạn thì tính ngay từ bảng số liệu nhận được.
+const MOI = '3.8', NGAY_DO = '24/12/2026';
+const MUC = { t: ['Tốt', ''], k: ['Dùng được', 'v'], y: ['Chưa tốt', 'd'], c: ['Chưa đo được', 'x'] };
+const nhanMuc = m => el('span', ('nh ' + MUC[m][1]).trim(), MUC[m][0]);
+const dong = (ten, so2, m, ghi, p) => el('div', 'viec', el('div', 'hang', el('b', '', ten), nhanMuc(m)), so2 ? el('div', 'lon', so2) : null, p == null ? null : th(p), ghi ? el('div', 'mo', ghi) : null);
+const DO_THU = [
+  ['Không báo sai giá, không hứa bừa', '0 lỗi trên 5.419 câu', 't', 'AI nói chuyện với 700 khách giả, phần mềm soi từng câu so với bảng giá và thông tin shop.'],
+  ['Cuộc gọi khó theo kịch bản', '19 / 19 đạt', 't', 'Khách đổi ý, ép giảm giá, nhầm số, đòi gặp người, dụ AI đổi giá. Đây là các tình huống phần mềm đã được chuẩn bị trước.'],
+  ['Nhận ra ý của câu chưa từng dạy', '86%', 't', '66 trên 77 câu đúng, 5 câu hiểu nhầm, 6 câu không hiểu.', 86],
+  ['Xử lý đúng câu hoàn toàn mới về ngành hàng của shop', '65%', 'y', '33 trên 51 câu. Đây là con số sát thực tế nhất vì câu được soạn sau cùng, máy chưa thấy bao giờ. Mục tiêu 85%.', 65],
+  ['Cúp máy nhầm khi khách vẫn đang hỏi', '5 trên 51 câu', 'y', 'Lỗi nặng nhất hiện nay. Khách hỏi “… được không em” hay “… không lên thì sao”, AI tưởng khách từ chối nên chào rồi cúp. Mục tiêu 0.'],
+  ['Tưởng khách đặt mua khi chưa đặt', '1 trên 51 câu mới', 'k', 'Trên 253 câu đã học cũng còn 1 câu. AI luôn đọc lại đơn và chờ khách đồng ý, nên lỗi này không tự thành đơn.'],
+  ['Tốc độ đáp lời', '0,4 giây', 'k', 'Đo khi giả lập, chưa tính máy thật và đường dây tổng đài. Mục tiêu dưới 0,8 giây khi gọi thật.'],
+  ['Bộ nhớ mỗi luồng chép lời', '0,9 GB', 't', 'Trước bản 3.8 là 2 GB. Đây nhiều khả năng là nguyên nhân làm chép lời bị dừng.'],
+];
+const NHOM_CAU = [['Chê đắt, xin bớt', 5, 5], ['Bận, hẹn gọi lại', 4, 5], ['Từ chối', 4, 5], ['Đặt mua', 5, 7], ['Hỏi giá, phí giao', 4, 6], ['Giao hàng, sợ bị lừa', 4, 6], ['Câu khó, lạc đề', 5, 8], ['Hỏi kỹ thuật về sản phẩm', 2, 9]];
+const TINH_NANG = [
+  ['Làm tốt', 't', [['Tải ghi âm từ ITY', 'Tự tải, tự bù ngày thiếu, chạy được với kho rất lớn.'], ['Lên đơn', 'Hỏi đủ món, tên, địa chỉ, đọc lại đơn rồi mới chốt.'], ['Giữ đúng giá và chính sách', 'Chỉ nói điều shop khai hoặc câu bạn đã duyệt.'], ['Tự học và lưu lại', 'Học từ nhiều AI, đo rồi mới dùng, lưu hai nơi, mất file tự lấy lại.'], ['Xem từ xa và nhiều máy cùng làm', 'Đã thử rút mạng, tắt máy giữa chừng, không mất việc.']]],
+  ['Dùng được, cần tốt hơn', 'k', [['Hiểu khách nói', 'Tốt với câu quen, còn hụt với câu lạ và tiếng địa phương.'], ['Viết kịch bản từ ghi âm', 'Chạy được, nhưng mới dựa trên phần rất nhỏ của kho.'], ['Nhận ra ai là người bán', 'Đúng hay không ảnh hưởng tới mọi phân tích phía sau.'], ['Tự chạy lại khi lỗi', 'Đã làm lại ở bản 3.8, chưa kiểm được trên máy thật.']]],
+  ['Chưa tốt', 'y', [['Trả lời câu hỏi kỹ thuật về sản phẩm', 'Chưa đọc hiểu phần mô tả bạn khai. Hỏi một đằng có lúc đáp giá tiền.'], ['Phân biệt câu hỏi với lời từ chối', 'Nguyên nhân của việc cúp máy nhầm.'], ['Hai món trong một câu, số đếm dân gian', '“Nửa chục” đang hiểu thành 10. “Một gói này, một gói kia” có lúc chỉ ghi một món.'], ['Một cách hỏi “em là máy hay người”', 'Lời chào luôn nói rõ là trợ lý tự động, nhưng một cách hỏi lại chưa được trả lời đúng.'], ['Biết cuộc nào thật sự chốt', 'Phần lớn cuộc đã phân tích vẫn chưa rõ kết quả.']]],
+  ['Chưa đo được', 'c', [['Chép lời đúng bao nhiêu phần trăm', 'Chưa có đoạn nào được người nghe lại và chấm.'], ['Đọc kết quả cuộc gọi đúng bao nhiêu', 'Cần bạn xác nhận khoảng 100 cuộc.'], ['Giọng nói giống người tới đâu', 'Chưa có người nghe chấm điểm.'], ['Tỷ lệ chốt của AI', 'AI chưa gọi khách thật cuộc nào qua tổng đài.']]],
+];
+const HUONG = [
+  ['Trả lời được câu hỏi về sản phẩm', 'Mỗi sản phẩm có hồ sơ riêng: cách dùng, thời gian, điều kiện, lỗi hay gặp. AI tìm đúng ý trong hồ sơ, không có thì nói chưa biết.', 'Từ 2/9 lên ít nhất 8/10 câu đúng.'],
+  ['Không bao giờ cúp máy khi khách còn hỏi', 'Tách hẳn câu hỏi với lời từ chối. Không chắc thì hỏi lại một câu, không chào kết thúc.', 'Cúp nhầm 0 câu, câu mới xử lý đúng từ 85%.'],
+  ['Biết kết quả thật của cuộc gọi', 'Khớp với file đơn hàng, thêm AI trên máy đọc kỹ cuộc chưa rõ.', 'Biết kết quả từ 60% số cuộc trở lên.'],
+  ['Đo máy nghe đúng tới đâu', 'Bạn nghe và sửa 100 đoạn ngắn, phần mềm tự chấm hai máy nghe rồi chọn máy tốt hơn.', 'Sai không quá 15 trên 100 tiếng.'],
+  ['Gọi thật từng bước', 'Gọi 20 cuộc tới số của bạn và nhân viên, sửa hết lỗi, rồi mới gọi 50 khách đã để lại số.', 'Dưới 5% cuộc phải nhờ người cứu, không khách nào phàn nàn.'],
+  ['So AI với nhân viên', 'Chia khách cùng loại làm hai nhóm ngẫu nhiên, một nhóm AI gọi, một nhóm người gọi.', 'Tỷ lệ chốt của AI bằng ít nhất 80% của nhân viên trung bình.'],
+];
+function danhGia() {
+  const x = [], [chep, , ptich, , nho, loi] = D.pt, co = D.tai.reduce((a, t) => a + t[2], 0), tong = Math.max(co, chep + loi, 1), q = k => D.kq[k] || 0, biet = q('chot') + q('khong') + q('hen'), pc = (a, b) => b ? (a && 100 * a / b < 10 ? (100 * a / b).toFixed(1).replace('.', ',') : Math.round(100 * a / b)) + '%' : '–', muc = (a, t, k) => a >= t ? 't' : a >= k ? 'k' : 'y';
+  const cu = banSo(D.ban) < banSo(MOI), goi = D.san.find(s => /tổng đài/i.test(s[0])), noi = goi && goi[1], gap = Math.max(0, ...D.th[2].map(t => t[1])), hieu = D.hoc && D.hoc.do.at(-1);
+  const bac = el('div', 'bac', [1, 2, 3, 4, 5].map(i => el('i', i < 3 ? 'co' : i === 3 ? 'nua' : '')));
+  x.push(khoi('Phần mềm thông minh tới đâu', el('div', 'lon', 'Bậc 2 trên 5, đang lên bậc 3'), bac, el('p', '', 'Nói chuyện và lên đơn trọn vẹn với khách hỏi câu quen. Khách hỏi câu lạ hoặc hỏi kỹ về sản phẩm thì cứ ba câu còn sai khoảng một câu. Chưa nên để AI tự gọi khách thật khi chưa sửa xong lỗi cúp máy nhầm.'),
+    xemThem('bac', 'Năm bậc nghĩa là gì', el('ul', '', ['Đọc theo kịch bản cứng', 'Hiểu câu đã học, tự lên đơn', 'Hiểu đa số câu mới, trả lời đúng về sản phẩm', 'Tự lo phần lớn cuộc gọi thật, có số đo từ khách thật', 'Chốt đơn ngang nhân viên giỏi'].map((t, i) => el('li', '', el('b', '', i + 1), t)))),
+    el('p', 'mo', `Bậc là nhận định của người làm phần mềm, dựa trên các số đo bên dưới. Đo ngày ${NGAY_DO} trên bản ${MOI}.`)));
+  if (cu) x.push(el('div', 'bao loi', `Máy tính của bạn đang chạy bản ${D.ban}, kém hơn bản ${MOI} được đánh giá ở đây. Nâng cấp thì các điểm dưới đây mới đúng với máy bạn.`));
+  x.push(khoi('Số thật từ máy của bạn',
+    dong('Ghi âm đã chép lời', pc(chep, tong), muc(chep / tong, .5, .1), `${so(chep)} trên ${so(tong)} cuộc. Chép càng nhiều thì kịch bản và câu trả lời càng đáng tin.`, 100 * chep / tong),
+    ptich ? dong('Cuộc biết rõ kết quả', pc(biet, ptich), muc(biet / ptich, .6, .35), `${so(biet)} trên ${so(ptich)} cuộc đã phân tích. ${biet / ptich < .6 ? 'Đây là chỗ nghẽn lớn nhất: không' : 'Không'} biết cuộc nào chốt thì không học được câu nào giúp chốt. Mục tiêu 60%.`, 100 * biet / ptich) : null,
+    chep ? dong('Nhận ra người bán nhờ giọng', pc(nho, chep), muc(nho / chep, .9, .6), `${so(nho)} trên ${so(chep)} cuộc. Các cuộc còn lại phải đoán theo lời nói. Mục tiêu 90%.`, 100 * nho / chep) : null,
+    dong('Cuộc chốt được để học theo', so(q('chot')), muc(q('chot'), 1000, 50), 'Từ 50 cuộc là viết được kịch bản, từ 1.000 cuộc thì so sánh từng câu mới chắc.'),
+    dong('Bằng chứng cho câu trả lời', `${so(gap)} cuộc`, muc(gap, 200, 50), 'Số cuộc của điều khách hỏi nhiều nhất đã ghép được với câu đáp của nhân viên. Dưới 50 cuộc thì tỷ lệ chốt của từng câu chưa nói lên điều gì.'),
+    dong('Điều khách hỏi đã có câu trả lời', `${so(D.th[0])} / ${so(D.th[1])}`, muc(D.th[0] / Math.max(D.th[1], 1), .9, .6), 'Bạn đã duyệt. Phần còn lại AI chỉ nói được là chưa biết.', 100 * D.th[0] / Math.max(D.th[1], 1)),
+    hieu ? dong('Hiểu câu lạ sau khi tự học', hieu[1] + '%', muc(hieu[1], 85, 70), 'Đo ngay trên máy bạn, bằng câu AI viết mà chưa dạy.', hieu[1]) : null,
+    dong('Cuộc gọi thật do AI thực hiện', noi ? 'Đã nối tổng đài' : 'Chưa có', 'c', noi ? 'Kết quả từng cuộc xem ở trang Tổng đài trên máy tính.' : 'Chưa nối tổng đài nên chưa có số nào về tỷ lệ chốt của AI.'),
+    ptich && biet ? el('p', 'mo', `Tỷ lệ chốt của nhân viên chưa tính chính xác được: ${pc(q('chot'), biet)} nếu chỉ đếm cuộc biết kết quả, ${pc(q('chot'), ptich)} nếu coi mọi cuộc chưa rõ là không chốt. Số thật nằm giữa hai mức này.`) : null));
+  x.push(khoi('Điểm đo trong phòng thử', DO_THU.map(t => dong(...t)), el('p', 'mo', 'Các số này đo bằng khách giả và câu soạn sẵn, không phải khách thật.')));
+  x.push(khoi('Câu hoàn toàn mới: mạnh và yếu ở đâu', NHOM_CAU.map(([t, a, b]) => el('div', 'viec', el('div', 'hang', el('b', '', t), el('span', 'mo', `${a} / ${b} đúng`)), th(100 * a / b))), el('p', 'mo', 'Mỗi nhóm chỉ 5 đến 9 câu nên xem để biết hướng, chưa phải con số chính xác.')));
+  x.push(...TINH_NANG.map(([t, m, ds]) => khoi(t, ds.map(([a, b]) => el('div', 'viec', el('b', '', a), el('div', 'mo', b))))));
+  x.push(khoi('Làm gì tiếp, theo thứ tự', HUONG.map(([t, b, dich], i) => el('div', 'viec', el('b', '', `${i + 1}. ${t}`), el('div', '', b), el('div', 'mo', 'Đạt khi: ' + dich)))));
+  const viecBan = [cu ? `Nâng cấp máy tính lên bản ${MOI}.` : null, D.tai.some(t => t[3]) ? 'Đăng nhập lại tài khoản ITY đang bị đăng xuất.' : null, ptich && biet / ptich < .6 ? 'Nạp file đơn hàng Excel ở trang Tình huống, có cột Số điện thoại.' : null, 'Ghi thêm mô tả sản phẩm: cách dùng, thời gian, điều kiện, lỗi hay gặp.', 'Nghe vài cuộc ở trang Nghe AI nói chuyện và sửa câu chưa hay.', noi ? null : 'Chưa nối tổng đài để gọi khách cho tới khi xong mục 1 và 2 của phần Làm gì tiếp.'].filter(Boolean);
+  x.push(khoi('Việc của bạn', el('ul', '', viecBan.map((t, i) => el('li', '', el('b', '', i + 1), t)))));
+  x.push(khoi('Theo dõi mỗi tuần', el('p', '', 'Nhìn bốn số: ghi âm đã chép lời, cuộc biết rõ kết quả, bằng chứng cho câu trả lời, hiểu câu lạ. Bốn số cùng lên là phần mềm đang giỏi hơn. Đứng yên một tuần thì có việc bị kẹt.')));
+  return x;
+}
+let the2 = 'tiendo';
+const thanhThe = () => el('div', 'the', [['tiendo', 'Tiến độ'], ['danhgia', 'Đánh giá']].map(([k, t]) => { const b = el('button', '', t); b.type = 'button'; b.setAttribute('aria-pressed', the2 === k); b.onclick = () => { the2 = k; ve(); scrollTo(0, 0); }; return b; }));
 function duongDi() { return el('p', 'chan', 'Đường nhận số liệu: ' + Object.entries(duong).map(([t, x]) => `${t} ${x === 'ok' ? '✓' : x === 'noi' ? 'đang nối' : '✕'}`).join(', ') + '.'); }
 function ve() { try { veHet(); loiVe = ''; } catch (e) { loiVe = String(e && e.message || e); $('m').replaceChildren(el('div', 'bao loi', 'Trang đã nhận số liệu nhưng không vẽ được. Chụp màn hình này gửi lại để sửa: ' + loiVe)); } }
 function veHet() {
@@ -144,7 +207,8 @@ function veHet() {
     m.replaceChildren(el('div', 'trong', el('h2', '', dang ? 'Đang tìm máy tính của bạn' : mang() ? 'Máy tính chưa gửi số liệu' : 'Không kết nối được'), mang() ? dang ? el('p', '', 'Chờ vài giây.') : el('ul', '', ['Phần mềm trên máy tính phải là bản 2.0 trở lên. Bấm Nâng cấp bản mới nhất nếu chưa có.', 'Vào Xem bằng điện thoại trên máy tính, bấm Gửi ngay để thử và xem đường gửi nào báo ✓.', 'Nếu vừa đổi link thì quét lại mã mới.'].map((x, i) => el('li', '', el('b', '', i + 1), x))) : el('p', '', 'Kiểm tra mạng của điện thoại rồi mở lại trang này.')), duongDi()); return;
   }
   $('ten').textContent = 'Gọi Chốt Đơn' + (D.shop ? ', ' + D.shop : ''); const x = [], [chep, gio, ptich, giong, nho, loi] = D.pt, co = D.tai.reduce((a, t) => a + t[2], 0), cuoc = D.tai.reduce((a, t) => a + t[1], 0), tong = Math.max(co, chep + loi, 1);
-  const cb = el('div', 'bao'); cb.id = 'canh'; cb.hidden = true; x.push(cb);
+  const cb = el('div', 'bao'); cb.id = 'canh'; cb.hidden = true; x.push(cb, thanhThe());
+  if (the2 === 'danhgia') { x.push(...danhGia(), el('p', 'chan', `Phần “Số thật” cập nhật theo máy tính của bạn. Các phần khác được đo lại mỗi khi có bản mới.`)); const y = scrollY; m.replaceChildren(...x); scrollTo(0, y); dauTrang(); return; }
   const dn = D.tai.filter(t => t[3]).map(t => t[0]); if (dn.length) x.push(el('div', 'bao', `ITY đã đăng xuất tài khoản ${dn.join(', ')}. Đăng nhập lại trên máy tính thì cuộc mới mới về tiếp.`));
   if (D.loi_goi) x.push(el('div', 'bao loi', D.loi_goi)); if (D.gb < 5) x.push(el('div', 'bao loi', `Ổ cứng chỉ còn ${so(D.gb)} GB trống.`)); if (D.moi) x.push(el('div', 'bao', `Đã có bản ${D.moi}, máy đang dùng bản ${D.ban}.`));
   x.push(khoi('Việc đang làm', D.viec.length ? D.viec.map(viec) : el('p', 'mo', 'Từ lúc mở phần mềm chưa chạy việc nào.')));
