@@ -1,13 +1,14 @@
 {
- "ban": "2.7",
- "file": "CaiDat_GoiChotDon_2.7.exe",
- "sha256": "74daacc4a7f89784b62183cda76b44fc935e3c44eb63841b3b190ddf766b4a73",
- "co": 15858688,
+ "ban": "2.8",
+ "file": "CaiDat_GoiChotDon_2.8.exe",
+ "sha256": "544c21ca660fa91b890a936a3e418814f65767902d717861f3f563b16777c9cc",
+ "co": 15867392,
  "ngay": "2026-12-24",
  "ghi_chu": [
-  "Trang Nhiều máy: ghép các máy tính của shop để cùng xử lý một kho ghi âm.",
-  "Các máy chia nhau từng cuộc để chép lời và đo giọng. Bấm chạy ở máy nào cũng được.",
-  "Ghi âm, lời thoại, điều đã học, kịch bản, giá bán tự giống nhau trên mọi máy.",
-  "Một máy tắt ngang thì việc của nó chuyển cho máy khác, nối lại thì tự gộp phần đã làm."
+  "Ghép nhiều máy không cần gõ mã: bấm Ghép ở máy này, bấm Đồng ý ở máy chính là xong.",
+  "Ghép xong các máy tự chia nhau xử lý ghi âm, không cần bấm thêm.",
+  "Tự nối lại khi máy chính đổi địa chỉ mạng, khi mạng chặn tự tìm, khi rút dây.",
+  "Chép lời chạy nhiều luồng cùng lúc trên máy nhiều nhân và nhiều bộ nhớ.",
+  "Chép thư mục phần mềm sang máy khác không còn làm hai máy chính tranh nhau."
  ]
 }
