@@ -1,14 +1,13 @@
 {
- "ban": "2.8",
- "file": "CaiDat_GoiChotDon_2.8.exe",
- "sha256": "544c21ca660fa91b890a936a3e418814f65767902d717861f3f563b16777c9cc",
- "co": 15867392,
+ "ban": "2.9",
+ "file": "CaiDat_GoiChotDon_2.9.exe",
+ "sha256": "8302b270122f793382092d4683ce106168245198f37d726ce074073dc2dd1b33",
+ "co": 15871488,
  "ngay": "2026-12-24",
  "ghi_chu": [
-  "Ghép nhiều máy không cần gõ mã: bấm Ghép ở máy này, bấm Đồng ý ở máy chính là xong.",
-  "Ghép xong các máy tự chia nhau xử lý ghi âm, không cần bấm thêm.",
-  "Tự nối lại khi máy chính đổi địa chỉ mạng, khi mạng chặn tự tìm, khi rút dây.",
-  "Chép lời chạy nhiều luồng cùng lúc trên máy nhiều nhân và nhiều bộ nhớ.",
-  "Chép thư mục phần mềm sang máy khác không còn làm hai máy chính tranh nhau."
+  "Nối AI chỉ còn một nút: bấm Nối, tạo khóa trên trang của hãng, bấm sao chép là phần mềm tự nhận.",
+  "Nhận khóa Google Gemini kiểu mới (bắt đầu bằng AQ.), trước đây dán vào bị báo không nhận ra.",
+  "Dán nhiều khóa một lúc, phần mềm tự chia đúng hãng.",
+  "Cerebras và Mistral đã bỏ mức miễn phí nên chuyển sang nhóm trả tiền, không tự học tới trần nữa."
  ]
 }
