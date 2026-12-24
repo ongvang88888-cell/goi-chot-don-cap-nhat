@@ -1,13 +1,13 @@
 {
- "ban": "3.2",
- "file": "CaiDat_GoiChotDon_3.2.exe",
- "sha256": "d10fbf4a631fc10a38aeb074df7a72b9c138908cfa9954d77650c320c1186446",
- "co": 15884800,
+ "ban": "3.3",
+ "file": "CaiDat_GoiChotDon_3.3.exe",
+ "sha256": "13b2c8c3c2d770dcd2699007bd4f18e2e9afd8d242333da3f312366b1bb3a7df",
+ "co": 15900160,
  "ngay": "2026-12-24",
  "ghi_chu": [
-  "Cài Ollama xong là phần mềm tự nối, tự tải mô hình và tự học.",
-  "Chỉ dùng mô hình chạy trên máy bạn, không dùng mô hình cloud của Ollama.",
-  "Không dạy AI theo thông tin Shop Mẫu nữa, câu trả lời học từ thông tin mẫu được bỏ.",
-  "Đổi hàng hay giá thì câu trả lời AI gợi ý được học lại theo thông tin mới."
+  "Trang Tiến trình mới: xem mọi việc đang làm, đang chờ, vừa xong, và mỗi AI đang học bài gì.",
+  "Trang Kiến thức mới: mọi điều đã học gom theo từng câu khách hay hỏi, chỗ nào còn thiếu.",
+  "Kiến thức tự lưu ở hai nơi, mất file hay cài lại phần mềm thì tự lấy lại.",
+  "Học đúng chỗ còn nhầm và điều khách của shop hay hỏi trước."
  ]
 }
