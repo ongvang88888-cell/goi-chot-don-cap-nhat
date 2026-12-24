@@ -1,14 +1,14 @@
 {
- "ban": "3.9",
- "file": "CaiDat_GoiChotDon_3.9.exe",
- "sha256": "ddd837582acb6f5e5addb90b2bbfe6ad9e595660b1dbbafe83795a074ec290e6",
- "co": 15948800,
- "ngay": "2026-12-24",
+ "ban": "4.0",
+ "file": "CaiDat_GoiChotDon_4.0.exe",
+ "sha256": "bf5d4a8ccc652006cfc9161016e4755be1eafac9c01cf56ccfd8b23cb143b1fa",
+ "co": 15964160,
+ "ngay": "2026-12-25",
  "ghi_chu": [
-  "AI không còn cúp máy khi khách đang hỏi hoặc chỉ nói câu có chữ \"không\".",
-  "Mỗi sản phẩm có thêm phần Hồ sơ trong Cài đặt: AI dùng để trả lời khách hỏi về cách trồng, thời gian, nảy mầm, xuất xứ và nhiều điều khác.",
-  "Phần mềm chỉ ra câu khách hay hỏi mà hồ sơ chưa trả lời được, và cho hỏi thử ngay.",
-  "Hiểu đúng \"nửa chục\", \"chục rưỡi\", \"mười hai gói\", \"một gói này một gói kia\", \"mỗi loại một gói\".",
-  "Khách hỏi \"em là máy hay người\" thì luôn trả lời rõ là trợ lý tự động."
+  "Trang mới Lộ trình: sáu mốc phải đạt trước khi để AI gọi rộng, số liệu lấy từ chính máy của bạn.",
+  "Nghe nhanh các cuộc chưa rõ kết quả để biết tỷ lệ thật; đo máy nghe bằng 100 đoạn ngắn rồi tự chọn máy sai ít hơn.",
+  "Gọi thật từng bước: 20 cuộc tới số của bạn, rồi 50 khách đầu. Phần mềm tự dừng khi đủ hoặc khi khách phàn nàn.",
+  "Chia khách ngẫu nhiên cho AI và nhân viên để so tỷ lệ chốt công bằng.",
+  "AI hiểu câu lạ tốt hơn và trả lời được nhiều câu hỏi về sản phẩm hơn."
  ]
 }
