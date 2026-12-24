@@ -1,13 +1,13 @@
 {
- "ban": "2.6",
- "file": "CaiDat_GoiChotDon_2.6.exe",
- "sha256": "3354f58190acb5ad1d593a1b2a0c70aee4b0c366e7dcf2dd5c5fd1a0c1be7461",
- "co": 15824896,
- "ngay": "2026-12-23",
+ "ban": "2.7",
+ "file": "CaiDat_GoiChotDon_2.7.exe",
+ "sha256": "74daacc4a7f89784b62183cda76b44fc935e3c44eb63841b3b190ddf766b4a73",
+ "co": 15858688,
+ "ngay": "2026-12-24",
  "ghi_chu": [
-  "Trang Dạy AI: nói chuyện trực tiếp với phần mềm bằng micro để dạy nó, như dạy nhân viên mới.",
-  "Dạy câu trả lời, giá, món mới, hết hàng, chính sách, cách nói. Phần mềm đọc lại, bạn xác nhận thì nhớ mãi và dùng ngay.",
-  "Đóng vai khách để thử rồi sửa ngay câu sai. Phần mềm tự hỏi bạn những điều nó chưa biết.",
-  "Dạy được cả qua điện thoại: AI gọi tới số của bạn."
+  "Trang Nhiều máy: ghép các máy tính của shop để cùng xử lý một kho ghi âm.",
+  "Các máy chia nhau từng cuộc để chép lời và đo giọng. Bấm chạy ở máy nào cũng được.",
+  "Ghi âm, lời thoại, điều đã học, kịch bản, giá bán tự giống nhau trên mọi máy.",
+  "Một máy tắt ngang thì việc của nó chuyển cho máy khác, nối lại thì tự gộp phần đã làm."
  ]
 }
