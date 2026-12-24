@@ -1,13 +1,13 @@
 {
- "ban": "3.1",
- "file": "CaiDat_GoiChotDon_3.1.exe",
- "sha256": "6574131372f02ddc9b60ebf1d131c30a47171e2f40f086e66a64d81b99813a2b",
- "co": 15883776,
+ "ban": "3.2",
+ "file": "CaiDat_GoiChotDon_3.2.exe",
+ "sha256": "d10fbf4a631fc10a38aeb074df7a72b9c138908cfa9954d77650c320c1186446",
+ "co": 15884800,
  "ngay": "2026-12-24",
  "ghi_chu": [
-  "AI này quá tải hay hết lượt thì tự chuyển sang mô hình miễn phí khác trong cùng tài khoản.",
-  "Bỏ nút Học ngay: nối AI xong là tự học, không phải bấm gì.",
-  "Tài khoản chưa có tiền thì báo rõ, không chặn các AI khác, nạp xong tự học.",
-  "Thêm một nút cài AI chạy trên máy bằng card NVIDIA, không bao giờ hết lượt."
+  "Cài Ollama xong là phần mềm tự nối, tự tải mô hình và tự học.",
+  "Chỉ dùng mô hình chạy trên máy bạn, không dùng mô hình cloud của Ollama.",
+  "Không dạy AI theo thông tin Shop Mẫu nữa, câu trả lời học từ thông tin mẫu được bỏ.",
+  "Đổi hàng hay giá thì câu trả lời AI gợi ý được học lại theo thông tin mới."
  ]
 }
