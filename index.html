@@ -21,6 +21,7 @@ section{background:var(--mat);border:1px solid var(--ke);border-radius:12px;padd
 .cot{display:flex;align-items:flex-end;gap:3px;height:104px}.cot div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-width:0}.cot i{width:100%;background:var(--ban);border-radius:3px 3px 0 0;min-height:2px}.cot span{font-size:11.5px;color:var(--mo);height:17px;white-space:nowrap}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}th{font-weight:600;color:var(--mo);font-size:13.5px;text-align:right;padding:0 0 6px 8px;vertical-align:bottom}td{text-align:right;padding:9px 0 9px 8px;border-top:1px solid var(--ke)}th:first-child,td:first-child{text-align:left;padding-left:0;overflow-wrap:anywhere}
 ul{list-style:none;margin:0;padding:0}li{padding:8px 0;border-top:1px solid var(--ke);display:flex;gap:10px}li:first-child{border:0;padding-top:0}li:last-child{padding-bottom:0}li b{color:var(--ban);width:18px;flex:none}li.chua b{color:var(--do)}
+.viec .hang b{flex:1}.viec .hang span{flex:none}details{border-top:1px solid var(--ke);margin-top:12px;padding-top:4px}summary{cursor:pointer;color:var(--ban);font-weight:600;min-height:44px;display:flex;align-items:center}section p{margin:12px 0 0}
 .trong{padding:36px 22px}.trong h2{font-size:21px}.chan{color:var(--mo);font-size:13.5px;margin:18px 18px 0}
 </style></head><body>
 <header><div style="max-width:720px;margin:0 auto"><div class="hang"><h1 id="ten">Gọi Chốt Đơn</h1></div><div class="hang"><div><div class="tt" id="tt" role="status">Đang kết nối…</div><div class="luc" id="luc"></div></div><button id="hoi" type="button" hidden>Cập nhật</button></div></div></header>
@@ -53,7 +54,8 @@ async function moGoi(s) {
 }
 async function nhan(s) {
   if (!s || s === vua) return; let d; try { d = await moGoi(s); } catch (e) { return; } // tin lạ, không phải của máy này
-  if (D && d.t < D.t) return; vua = s; D = { ...MAUD, ...d }; choTu = 0; ve();
+  if (D && (d.t < D.t || d.t === D.t && d.bot && !D.bot)) return; // cùng một lúc thì giữ bảng đầy đủ hơn
+   vua = s; D = { ...MAUD, ...d }; choTu = 0; ve();
 }
 function doi(t, x) { if (duong[t] === x) return; duong[t] = x; if (D) dauTrang(); else ve(); }
 
@@ -99,12 +101,12 @@ async function hoi(tay) {
 function dauTrang() {
   const t = $('tt'), l = $('luc'); if (!D) { t.textContent = !mang() ? 'Không có mạng' : Object.values(duong).includes('noi') ? 'Đang kết nối…' : 'Chưa có số liệu'; l.textContent = ''; $('hoi').hidden = !mang(); return; }
   const cu = Date.now() / 1000 - D.t, chay = D.viec.filter(v => v[1] === 'chay').length, matLien = !D.tat && cu > (chay ? 900 : 4500);
-  t.textContent = D.tat ? 'Phần mềm đã đóng' : matLien ? 'Mất liên lạc với máy' : D.goi ? 'Đang gọi khách' : chay ? `Đang chạy ${chay} việc` : 'Đang rảnh';
+  t.textContent = D.tat ? 'Phần mềm đã đóng' : matLien ? 'Mất liên lạc với máy' : D.goi ? 'Đang gọi khách' : chay ? `Đang chạy ${chay} việc` : D.hoc && D.hoc.ng.some(n => n[1] === 'hoc') ? 'Đang tự học' : 'Đang rảnh';
   l.textContent = (cu < 60 ? 'Số mới nhất, vừa xong' : `Số liệu cách đây ${lau(cu)}`) + (mang() ? '' : '. Điện thoại đang mất mạng');
   $('hoi').hidden = false;
   const b = $('canh'); if (b) { const im = choTu && Date.now() - choTu > 60000; b.hidden = !(matLien || im && !D.tat); b.textContent = matLien ? 'Máy tính có thể đang tắt, ngủ hoặc mất mạng. Số dưới đây là lần gửi cuối cùng.' : 'Đã hỏi mà máy chưa trả lời. Số dưới đây có thể chưa phải mới nhất.'; }
 }
-const MAUD = { ban: '', shop: '', viec: [], tai: [], pt: [0, 0, 0, 0, 0, 0], kq: {}, ngay: [], tc: [], nv: [], th: [0, 0, []], san: [], gb: 999 };
+const MAUD = { ban: '', shop: '', viec: [], tai: [], pt: [0, 0, 0, 0, 0, 0], kq: {}, ngay: [], tc: [], nv: [], th: [0, 0, []], hoc: null, san: [], gb: 999 };
 const MAU = { chot: ['Chốt được', 'var(--ban)'], hen: ['Hẹn lại', 'var(--cam)'], khong: ['Không chốt', 'var(--mo)'], khong_ro: ['Không rõ kết quả', 'var(--ke)'], chua: ['Chưa phân tích', 'var(--ranh)'] };
 function viec(v) {
   const [ten, tt, buoc, xong, tong, con, may, loi] = v, d = el('div', 'viec', el('b', '', hoa(ten)));
@@ -114,6 +116,24 @@ function viec(v) {
 }
 const khoi = (t, ...x) => el('section', '', el('h2', '', t), ...x);
 function bang(dau, ds) { return el('table', '', el('thead', '', el('tr', '', dau.map(x => el('th', '', x)))), el('tbody', '', ds.map(r => el('tr', '', r.map(x => el('td', '', x)))))); }
+const gioNgay = t => { const d = new Date(t * 1000), h = d.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }); return d.toDateString() === new Date().toDateString() ? h : `${h} ngày ${d.getDate()}/${d.getMonth() + 1}`; };
+const moSan = {}; // trang tự vẽ lại: phần nào đang mở thì giữ mở
+function xemThem(ma, chu, ...con) { const d = el('details', '', el('summary', '', chu), ...con); d.open = !!moSan[ma]; d.ontoggle = () => { moSan[ma] = d.open; }; return d; }
+const dai = (ma, ds, n, ve2) => [ve2(ds.slice(0, n)), ds.length > n ? xemThem(ma, `Xem thêm ${so(ds.length - n)} dòng`, ve2(ds.slice(n))) : null];
+const TL = { duyet: 'đã có câu trả lời', shop: 'trả lời theo thông tin shop', cho: 'có câu chờ bạn duyệt', chua: 'chưa có câu trả lời' };
+function phanHoc(h) {
+  if (!h) return [khoi('Đã học được từ AI', el('p', 'mo', parseFloat(D.ban) >= 3.4 ? 'Chưa học được gì. Nối một AI ở trang Học từ AI trên máy tính.' : `Máy tính đang dùng bản ${D.ban || 'cũ'}. Cài bản 3.4 trở lên để xem phần này.`))];
+  const [cau, ptc, cho, co, tong] = h.so, z = h.do.at(-1), a = h.do[0], nay = h.ng.reduce((t, n) => t + n[5], 0), x = [];
+  const o = (n, t) => el('div', '', el('span', 'lon', so(n)), el('span', 'mo', t));
+  x.push(khoi('Đã học được từ AI', el('div', 'o', o(cau, 'cách khách nói'), o(ptc, 'câu để phân tích cuộc gọi'), o(nay, 'câu nhớ thêm hôm nay'), o(co, `trên ${tong} điều khách hỏi đã trả lời được`)),
+    z ? el('p', 'mo', `Hiểu đúng câu lạ khi nghe khách: ${a !== z && a[1] !== z[1] ? `${a[1]}% lên ${z[1]}%`.replace('lên', z[1] > a[1] ? 'lên' : 'xuống') : z[1] + '%'}. Đo trên câu AI viết mà chưa dạy cho máy.`) : null, h.pt != null ? el('p', 'mo', `Đọc đúng câu lạ khi phân tích cuộc gọi: ${h.pt}%.`) : null,
+    cho ? el('p', '', `${so(cho)} câu trả lời AI viết đang chờ bạn duyệt trên máy tính.`) : null, h.luu ? el('p', 'mo', `Kiến thức đã lưu dự phòng lúc ${gioNgay(h.luu)}.`) : null));
+  const TT = { tran: 'Hết lượt miễn phí, học lại lúc ', ban: 'Hãng quá tải, hỏi lại lúc ', tien: 'Tài khoản chưa có tiền, xem lại lúc ', thang: 'Đủ số lượt đã đặt, học lại lúc ', du: 'Học thêm được rất ít, thử lại lúc ' };
+  if (h.ng.length) x.push(khoi('AI nào đang dạy', h.ng.map(([ten, tt, bai, den, luot, cn, ct]) => el('div', 'viec', el('b', '', ten), el('div', '', tt === 'hoc' ? 'Đang học: ' + (bai || 'chuẩn bị bài') : tt === 'tat' ? 'Không tự học' : den ? (TT[tt] || 'Chưa hỏi được, thử lại lúc ') + gioNgay(den) : 'Sắp học, hoặc nhường máy cho việc khác'), el('div', 'mo', `Hôm nay ${so(luot)} lượt, nhớ thêm ${so(cn)} câu. Tháng này ${so(ct)} câu.`)))));
+  if (h.nk.length) x.push(khoi('Vừa học được gì', ...dai('nk', h.nk, 6, ds => ds.map(([luc, ng, bai, n, ve3, vd]) => el('div', 'viec', el('div', 'hang', el('b', '', bai || 'Bài học'), el('span', 'mo', gioNgay(luc))), el('div', '', n ? `Nhớ thêm ${so(n)} câu` + (ve3.length ? ': ' + ve3.map(([t, k]) => `${t} ${so(k)}`).join(', ') : '') : 'Không có câu nào mới hơn những gì đã biết'), el('div', 'mo', (vd ? `Ví dụ: “${vd}”. ` : '') + 'Từ ' + ng))))));
+  if (h.th.length) x.push(khoi('AI đã dạy về điều gì', ...dai('th', h.th, 8, ds => ds.map(([ten, n, tl, hieu]) => el('div', 'viec', el('div', 'hang', el('b', '', ten), el('span', '', so(n) + ' câu')), el('div', 'mo', hoa(TL[tl] || '') + (hieu && hieu[1] >= 4 ? `. Hiểu đúng ${hieu[0]} trên ${hieu[1]} câu thử` : '') + '.'))))));
+  return x;
+}
 function duongDi() { return el('p', 'chan', 'Đường nhận số liệu: ' + Object.entries(duong).map(([t, x]) => `${t} ${x === 'ok' ? '✓' : x === 'noi' ? 'đang nối' : '✕'}`).join(', ') + '.'); }
 function ve() { try { veHet(); loiVe = ''; } catch (e) { loiVe = String(e && e.message || e); $('m').replaceChildren(el('div', 'bao loi', 'Trang đã nhận số liệu nhưng không vẽ được. Chụp màn hình này gửi lại để sửa: ' + loiVe)); } }
 function veHet() {
@@ -126,6 +146,7 @@ function veHet() {
   const dn = D.tai.filter(t => t[3]).map(t => t[0]); if (dn.length) x.push(el('div', 'bao', `ITY đã đăng xuất tài khoản ${dn.join(', ')}. Đăng nhập lại trên máy tính thì cuộc mới mới về tiếp.`));
   if (D.loi_goi) x.push(el('div', 'bao loi', D.loi_goi)); if (D.gb < 5) x.push(el('div', 'bao loi', `Ổ cứng chỉ còn ${so(D.gb)} GB trống.`)); if (D.moi) x.push(el('div', 'bao', `Đã có bản ${D.moi}, máy đang dùng bản ${D.ban}.`));
   x.push(khoi('Việc đang làm', D.viec.length ? D.viec.map(viec) : el('p', 'mo', 'Từ lúc mở phần mềm chưa chạy việc nào.')));
+  x.push(...phanHoc(D.hoc));
   const buoc = (t, n, mau, ghi) => el('div', 'viec', el('div', 'hang', el('b', '', t), el('span', 'mo', `${so(n)} / ${so(mau)}`)), th(100 * n / mau), ghi ? el('div', 'mo', ghi) : null);
   x.push(khoi('Kho ghi âm', cuoc ? buoc('Đã tải về', co, Math.max(cuoc, 1)) : null, buoc('Đã chép lời', chep, tong, `${so(gio)} giờ ghi âm` + (loi ? `, ${so(loi)} file không mở được` : '')), buoc('Đã phân tích nội dung', ptich, tong), buoc('Đã đo giọng', giong, tong), nho ? buoc('Nhận ra người bán nhờ giọng', nho, tong) : null));
   const kq = Object.keys(MAU).map(k => [k, D.kq[k] || 0]).filter(a => a[1]), tk = kq.reduce((a, b) => a + b[1], 0), biet = ['chot', 'khong', 'hen'].reduce((a, k) => a + (D.kq[k] || 0), 0);
