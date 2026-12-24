@@ -1,13 +1,13 @@
 {
- "ban": "2.9",
- "file": "CaiDat_GoiChotDon_2.9.exe",
- "sha256": "8302b270122f793382092d4683ce106168245198f37d726ce074073dc2dd1b33",
- "co": 15871488,
+ "ban": "3.0",
+ "file": "CaiDat_GoiChotDon_3.0.exe",
+ "sha256": "d81e2e0c48b56a58db8fde7f12beec1c763d053742025b9511dabe4fac144528",
+ "co": 15879680,
  "ngay": "2026-12-24",
  "ghi_chu": [
-  "Nối AI chỉ còn một nút: bấm Nối, tạo khóa trên trang của hãng, bấm sao chép là phần mềm tự nhận.",
-  "Nhận khóa Google Gemini kiểu mới (bắt đầu bằng AQ.), trước đây dán vào bị báo không nhận ra.",
-  "Dán nhiều khóa một lúc, phần mềm tự chia đúng hãng.",
-  "Cerebras và Mistral đã bỏ mức miễn phí nên chuyển sang nhóm trả tiền, không tự học tới trần nữa."
+  "Nối AI xong là tự học ngay và học liên tục, không phải bật thêm gì.",
+  "AI dạy cả phần phân tích cuộc gọi, trước đây chỉ dạy phần gọi điện.",
+  "Học được nhiều thì tự phân tích lại kho lúc máy rảnh, chỗ bạn sửa tay giữ nguyên.",
+  "Phần học chỉ được dùng khi đo thấy không kém đi."
  ]
 }
