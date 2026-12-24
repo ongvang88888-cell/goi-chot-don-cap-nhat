@@ -1,13 +1,14 @@
 {
- "ban": "3.5",
- "file": "CaiDat_GoiChotDon_3.5.exe",
- "sha256": "de7e1a055c2711ae5061b1367453a033a865356316dcc875f81fe37f58adad05",
- "co": 15902720,
+ "ban": "3.6",
+ "file": "CaiDat_GoiChotDon_3.6.exe",
+ "sha256": "07745e12b8f440e7338202019e34407ab1dccd4b179880ff2e2327002a136014",
+ "co": 15913472,
  "ngay": "2026-12-24",
  "ghi_chu": [
-  "Sửa lỗi xử lý tự động dừng hẳn khi máy nghe tự tắt: bớt luồng, làm lại, rồi tự chạy lại.",
-  "Tắt máy hay cập nhật khi đang chép lời thì mở lại là tự làm tiếp.",
-  "Trang xem bằng điện thoại hiện chi tiết đã học được gì từ AI.",
-  "Trang Tiến trình có thêm mục Vừa học được gì."
+  "AI đáp nhanh hơn khi khách nói trọn ý, và biết chờ khi khách đọc dở địa chỉ.",
+  "Khách ừ, dạ thì AI nói tiếp; khách chen lời thật thì AI im ngay.",
+  "Gọi đúng chị hay anh theo cách khách tự xưng, không lặp nguyên văn một câu.",
+  "Câu lạ được AI chạy trên máy (Ollama) đoán ý, trả lời bằng câu shop đã duyệt.",
+  "Sau nâng cấp, chạy lại Tạo sẵn câu nói để có bản gọi chị, gọi anh."
  ]
 }
