@@ -1,14 +1,14 @@
 {
- "ban": "4.2",
- "file": "CaiDat_GoiChotDon_4.2.exe",
- "sha256": "978dfd1695162e3ccc578345f028478d83e4938452c3897c57de75beeb817e4f",
- "co": 16000512,
+ "ban": "4.3",
+ "file": "CaiDat_GoiChotDon_4.3.exe",
+ "sha256": "b6b42634557455dbc217e2ccd364c78c312126a5f707001fe2d57da0a3df8c37",
+ "co": 16006144,
  "ngay": "2026-12-25",
  "ghi_chu": [
-  "Sửa lỗi nặng khi đã duyệt kịch bản: khách nói \"trồng ăn thôi em\" mà máy tưởng từ chối rồi cúp, khách đặt mấy gói mà máy hỏi lại, và nhắc mãi một câu mời.",
-  "Gọi điện: khách chen lời là máy im trong khoảng một giây; chỗ ồn, tiếng dội, mạng rớt gói vẫn nghe được lúc khách nói xong.",
-  "Đọc kết quả cuộc gọi đúng hơn: câu \"đúng rồi\" lúc xác nhận số không còn bị tính là đã chốt, hiểu nhiều cách nói miền Nam hơn, và tự học thêm từ file đơn hàng.",
-  "Nghe đúng tên sản phẩm hơn: từ nghe không chắc mà đọc gần giống tên hàng thì tự sửa lại.",
-  "Bộ câu và kịch bản hợp với nghề hạt giống: gọi \"loại này\" thay vì \"mẫu này\", hỏi trồng vườn hay trồng chậu, không nhầm tiền giảm với giá bán."
+  "Đọc chữ số đúng hơn nhiều khi nói: \"1tr2\", \"NPK 16-16-8\", \"200kg/ha\", \"0,5kg\", \"25/12\", \"TP.HCM\" được đọc như người bán nói.",
+  "Tải ghi âm bền hơn: một dòng lạ trên trang ITY không còn làm mất cả trang; file tải dở hoặc rỗng được tải lại.",
+  "Cập nhật bền hơn: mạng đứt thì tải tiếp từ chỗ dở; phần mềm diệt virus chặn bộ cài thì chỉ cách cài tay.",
+  "Học từ AI sạch hơn: bỏ số thứ tự, nhãn \"Khách:\", câu tiếng nước ngoài; câu trả lời bị cắt giữa chừng vẫn giữ được phần trọn.",
+  "Nhập file khách và đơn hàng: ô ghi hai số điện thoại, \"+84 (0)...\", ngày chỉ có ngày/tháng đều đọc được."
  ]
 }

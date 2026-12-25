@@ -141,7 +141,7 @@ function phanHoc(h) {
 }
 // ---- Đánh giá ----
 // Số đo trong phòng thử: chỉ sửa khi đo lại. Số từ máy của bạn thì tính ngay từ bảng số liệu nhận được.
-const MOI = '4.2', NGAY_DO = '25/12/2026';
+const MOI = '4.3', NGAY_DO = '25/12/2026';
 const MUC = { t: ['Tốt', ''], k: ['Dùng được', 'v'], y: ['Chưa tốt', 'd'], c: ['Chưa đo được', 'x'] };
 const nhanMuc = m => el('span', ('nh ' + MUC[m][1]).trim(), MUC[m][0]);
 const dong = (ten, so2, m, ghi, p) => el('div', 'viec', el('div', 'hang', el('b', '', ten), nhanMuc(m)), so2 ? el('div', 'lon', so2) : null, p == null ? null : th(p), ghi ? el('div', 'mo', ghi) : null);
@@ -158,11 +158,12 @@ const DO_THU = [
   ['Tính nhầm cuộc chưa chốt thành đã chốt', 'Đã sửa', 'k', 'Bản cũ coi câu "đúng rồi" lúc khách nhận mình có để lại số là đã chốt. Tỷ lệ chốt của shop có thể giảm sau khi cập nhật vì số cũ bị tính dư.'],
   ['Nghe đúng tên cây, tên sản phẩm', '32 trên 58, trước 25 trên 58', 'y', 'Giọng máy qua dải âm điện thoại có nhiễu, bằng một máy nghe cùng loại. Khai đủ tên sản phẩm trong Cài đặt để nghe đúng hơn. Số thật của shop phải đo ở mục 4.'],
   ['Phân biệt đúng ai đang nói', 'Sai 10%', 'k', 'Đo trên 16 cuộc hội thoại dựng bằng giọng máy. Chưa đo trên ghi âm thật của shop.'],
+  ['Đọc chữ số, tiền, đơn vị thành lời', '29 / 30, trước 5 / 30', 't', 'Ví dụ "1tr2", "NPK 16-16-8", "200kg/ha", "0,5kg". Tính lần chạy đầu trên 30 cách viết không dùng để sửa.', 97],
   ['Tốc độ đáp lời', '0,4 giây', 'k', 'Đo khi giả lập, chưa tính máy thật và đường dây tổng đài. Mục tiêu dưới 0,8 giây khi gọi thật.'],
 ];
 const NHOM_CAU = [['Hỏi về sản phẩm', 10, 14], ['Giá, giao hàng, thanh toán', 10, 11], ['Kể chuyện, lo lắng', 7, 8], ['Từ chối, bận', 8, 8], ['Đặt mua, số lượng', 8, 8], ['Hỏi ai gọi', 4, 4]];
 const TINH_NANG = [
-  ['Làm tốt', 't', [['Tải ghi âm từ ITY', 'Tự tải, tự bù ngày thiếu, chạy được với kho rất lớn.'], ['Lên đơn', 'Hỏi đủ món, tên, địa chỉ, đọc lại đơn rồi mới chốt.'], ['Giữ đúng giá và chính sách', 'Chỉ nói điều shop khai hoặc câu bạn đã duyệt.'], ['Tự học và lưu lại', 'Học từ nhiều AI, đo rồi mới dùng, lưu hai nơi, mất file tự lấy lại.'], ['Xem từ xa và nhiều máy cùng làm', 'Đã thử rút mạng, tắt máy giữa chừng, không mất việc.']]],
+  ['Làm tốt', 't', [['Tải ghi âm từ ITY', 'Tự tải, tự bù ngày thiếu, chạy được với kho rất lớn. Dòng lạ hay file tải dở, file rỗng được xử lý riêng, không mất cả trang.'], ['Lên đơn', 'Hỏi đủ món, tên, địa chỉ, đọc lại đơn rồi mới chốt.'], ['Giữ đúng giá và chính sách', 'Chỉ nói điều shop khai hoặc câu bạn đã duyệt.'], ['Tự học và lưu lại', 'Học từ nhiều AI, đo rồi mới dùng, lưu hai nơi, mất file tự lấy lại.'], ['Xem từ xa và nhiều máy cùng làm', 'Đã thử rút mạng, tắt máy giữa chừng, không mất việc.']]],
   ['Dùng được, cần tốt hơn', 'k', [['Hiểu khách nói', 'Tốt với câu quen, câu lạ đúng khoảng 89%, tiếng địa phương khoảng 91% trong phòng thử.'], ['Viết kịch bản và bộ câu hỏi đáp từ ghi âm', 'Chạy được, có tỷ lệ chốt từng câu, nhưng mới dựa trên phần rất nhỏ của kho.'], ['Nhận ra ai là người bán', 'Đúng hay không ảnh hưởng tới mọi phân tích phía sau.'], ['Tự chạy lại khi lỗi', 'Đã làm lại ở bản 3.8, chưa kiểm được trên máy thật.']]],
   ['Chưa tốt', 'y', [['Hồ sơ sản phẩm còn mỏng', 'AI chỉ trả lời được điều shop đã ghi. Vào Cài đặt, mở Hồ sơ của từng sản phẩm để ghi thêm.'], ['Hỏi kỹ thuật bằng cách nói lạ', 'Trong bộ câu mới còn sai 4 trên 14 câu, dù hồ sơ đã ghi.'], ['Biết cuộc nào thật sự chốt', 'Phần lớn cuộc đã phân tích vẫn chưa rõ kết quả. Từ bản 4.1 chỉ cần nhập file đơn hàng một lần, cuộc chép sau cũng tự biết.']]],
   ['Chưa đo được', 'c', [['Chép lời đúng bao nhiêu phần trăm', 'Chưa có đoạn nào được người nghe lại và chấm.'], ['Đọc kết quả cuộc gọi đúng bao nhiêu', 'Cần bạn xác nhận khoảng 100 cuộc.'], ['Giọng nói giống người tới đâu', 'Chưa có người nghe chấm điểm.'], ['Tỷ lệ chốt của AI', 'AI chưa gọi khách thật cuộc nào qua tổng đài.']]],
