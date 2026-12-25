@@ -1,14 +1,15 @@
 {
- "ban": "4.3",
- "file": "CaiDat_GoiChotDon_4.3.exe",
- "sha256": "b6b42634557455dbc217e2ccd364c78c312126a5f707001fe2d57da0a3df8c37",
- "co": 16006144,
+ "ban": "4.4",
+ "file": "CaiDat_GoiChotDon_4.4.exe",
+ "sha256": "9b4b2ba1d8d6cc0373096f720fc39d08b1e1b083de928955da71390919d685bb",
+ "co": 16024064,
  "ngay": "2026-12-25",
  "ghi_chu": [
-  "Đọc chữ số đúng hơn nhiều khi nói: \"1tr2\", \"NPK 16-16-8\", \"200kg/ha\", \"0,5kg\", \"25/12\", \"TP.HCM\" được đọc như người bán nói.",
-  "Tải ghi âm bền hơn: một dòng lạ trên trang ITY không còn làm mất cả trang; file tải dở hoặc rỗng được tải lại.",
-  "Cập nhật bền hơn: mạng đứt thì tải tiếp từ chỗ dở; phần mềm diệt virus chặn bộ cài thì chỉ cách cài tay.",
-  "Học từ AI sạch hơn: bỏ số thứ tự, nhãn \"Khách:\", câu tiếng nước ngoài; câu trả lời bị cắt giữa chừng vẫn giữ được phần trọn.",
-  "Nhập file khách và đơn hàng: ô ghi hai số điện thoại, \"+84 (0)...\", ngày chỉ có ngày/tháng đều đọc được."
+  "Nhiều máy: mọi thứ ở từng máy đều về một kho tổng ở máy chính, thêm tài khoản AI, đơn hàng, khách, số không được gọi, câu đã cất, đoạn đã chấm, nhật ký việc.",
+  "Đăng nhập AI ở một máy là mọi máy đều có. Số lượt mỗi tháng tính chung cả nhóm. Tắt được ở trang Nhiều máy.",
+  "Trang Nhiều máy cho biết kho tổng đang có gì, máy nào đã đưa về đủ, máy nào còn thiếu bao nhiêu.",
+  "Máy chính hỏng: bấm Dùng máy này giữ kho tổng ở một máy khác, các máy còn lại tự theo, máy cũ bật lại tự gộp phần chưa gửi.",
+  "Một máy hỏng dữ liệu không còn kéo cả nhóm mất theo; file ghi âm hỏng được lấy lại từ máy còn bản tốt.",
+  "Ghi âm nằm ở thư mục cũ và file .3gp nay cũng về kho tổng."
  ]
 }
