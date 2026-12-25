@@ -1,14 +1,14 @@
 {
- "ban": "4.1",
- "file": "CaiDat_GoiChotDon_4.1.exe",
- "sha256": "1af8e6f7efe9ced617273b5bf0dbd6b9b5d9273a428f98df44d9a0e03b219efc",
- "co": 15981056,
+ "ban": "4.2",
+ "file": "CaiDat_GoiChotDon_4.2.exe",
+ "sha256": "978dfd1695162e3ccc578345f028478d83e4938452c3897c57de75beeb817e4f",
+ "co": 16000512,
  "ngay": "2026-12-25",
  "ghi_chu": [
-  "Phân tích ghi âm một kênh nhanh hơn nhiều nhờ đổi cách tách hai người nói, và tách đúng hơn.",
-  "Máy nghe được mớm trước tên sản phẩm và tên cây trồng nên nghe đúng tên hơn.",
-  "File đơn hàng chỉ cần nhập một lần, cuộc chép sau cũng tự biết có chốt hay không. Cuộc đáng nghe được chép trước.",
-  "Trang mới Bộ câu: khách hỏi gì, khách trả lời gì, tỷ lệ chốt và câu nhân viên đáp hiệu quả nhất, tải được ra Excel.",
-  "Câu nào nhân viên từng nói y như kịch bản thì dùng thẳng tiếng thật cắt từ ghi âm (chỉ người đã đồng ý)."
+  "Sửa lỗi nặng khi đã duyệt kịch bản: khách nói \"trồng ăn thôi em\" mà máy tưởng từ chối rồi cúp, khách đặt mấy gói mà máy hỏi lại, và nhắc mãi một câu mời.",
+  "Gọi điện: khách chen lời là máy im trong khoảng một giây; chỗ ồn, tiếng dội, mạng rớt gói vẫn nghe được lúc khách nói xong.",
+  "Đọc kết quả cuộc gọi đúng hơn: câu \"đúng rồi\" lúc xác nhận số không còn bị tính là đã chốt, hiểu nhiều cách nói miền Nam hơn, và tự học thêm từ file đơn hàng.",
+  "Nghe đúng tên sản phẩm hơn: từ nghe không chắc mà đọc gần giống tên hàng thì tự sửa lại.",
+  "Bộ câu và kịch bản hợp với nghề hạt giống: gọi \"loại này\" thay vì \"mẫu này\", hỏi trồng vườn hay trồng chậu, không nhầm tiền giảm với giá bán."
  ]
 }
