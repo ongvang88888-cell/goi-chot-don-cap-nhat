@@ -1,14 +1,14 @@
 {
- "ban": "4.0",
- "file": "CaiDat_GoiChotDon_4.0.exe",
- "sha256": "bf5d4a8ccc652006cfc9161016e4755be1eafac9c01cf56ccfd8b23cb143b1fa",
- "co": 15964160,
+ "ban": "4.1",
+ "file": "CaiDat_GoiChotDon_4.1.exe",
+ "sha256": "1af8e6f7efe9ced617273b5bf0dbd6b9b5d9273a428f98df44d9a0e03b219efc",
+ "co": 15981056,
  "ngay": "2026-12-25",
  "ghi_chu": [
-  "Trang mới Lộ trình: sáu mốc phải đạt trước khi để AI gọi rộng, số liệu lấy từ chính máy của bạn.",
-  "Nghe nhanh các cuộc chưa rõ kết quả để biết tỷ lệ thật; đo máy nghe bằng 100 đoạn ngắn rồi tự chọn máy sai ít hơn.",
-  "Gọi thật từng bước: 20 cuộc tới số của bạn, rồi 50 khách đầu. Phần mềm tự dừng khi đủ hoặc khi khách phàn nàn.",
-  "Chia khách ngẫu nhiên cho AI và nhân viên để so tỷ lệ chốt công bằng.",
-  "AI hiểu câu lạ tốt hơn và trả lời được nhiều câu hỏi về sản phẩm hơn."
+  "Phân tích ghi âm một kênh nhanh hơn nhiều nhờ đổi cách tách hai người nói, và tách đúng hơn.",
+  "Máy nghe được mớm trước tên sản phẩm và tên cây trồng nên nghe đúng tên hơn.",
+  "File đơn hàng chỉ cần nhập một lần, cuộc chép sau cũng tự biết có chốt hay không. Cuộc đáng nghe được chép trước.",
+  "Trang mới Bộ câu: khách hỏi gì, khách trả lời gì, tỷ lệ chốt và câu nhân viên đáp hiệu quả nhất, tải được ra Excel.",
+  "Câu nào nhân viên từng nói y như kịch bản thì dùng thẳng tiếng thật cắt từ ghi âm (chỉ người đã đồng ý)."
  ]
 }
