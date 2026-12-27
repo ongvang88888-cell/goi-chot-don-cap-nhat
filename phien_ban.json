@@ -1,13 +1,13 @@
 {
- "ban": "4.6",
- "file": "CaiDat_GoiChotDon_4.6.exe",
- "sha256": "977fb655d40a59c655bfa4814296a67c8598f255d2d8169b5f112d6514c1a877",
- "co": 16048128,
+ "ban": "4.7",
+ "file": "CaiDat_GoiChotDon_4.7.exe",
+ "sha256": "5bd224e50df3f1bb6a17bf34c8396cdaee8ac25fefa76edbcc37d050177717f5",
+ "co": 16068096,
  "ngay": "2026-12-27",
  "ghi_chu": [
-  "AI nói đời thường hơn: bớt dạ ạ, không lặp câu, biết đáp lại lời khen, câu đùa, lời than của khách. Chọn kiểu nói ở trang Cài đặt.",
-  "Khách có tang hoặc đang bệnh thì AI hỏi thăm rồi dừng, không mời mua. Khách kể chuyện không còn bị ghi nhầm thành đơn.",
-  "Giọng có chỗ nghỉ dài ngắn, câu to câu nhẹ, nói chậm hơn với cô chú lớn tuổi.",
-  "Tạo sẵn nhiều câu hơn nên đáp nhanh hơn. Câu còn thiếu máy tự tạo lúc rảnh."
+  "Nghe giọng Bắc, Nghệ, Huế, Quảng, Nam, miền Tây đúng hơn nhiều: hai máy nghe cùng lúc và tự sửa chữ nghe nhầm. Máy thứ hai 60 MB, tự tải một lần.",
+  "Nghe không chắc thì AI hỏi lại, không đoán bừa, không ghi nhầm đơn, không cúp máy khi còn ngờ.",
+  "Khách mới nói \"thôi em\" thì hỏi nhẹ lý do đúng một lần. Gọi lại khách hẹn thì nhớ chuyện đang dở. Gần đủ miễn phí giao thì báo khách.",
+  "Khách giọng Bắc thì AI nói bớt tiếng miền Nam."
  ]
 }
