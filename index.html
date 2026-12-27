@@ -141,7 +141,7 @@ function phanHoc(h) {
 }
 // ---- Đánh giá ----
 // Số đo trong phòng thử: chỉ sửa khi đo lại. Số từ máy của bạn thì tính ngay từ bảng số liệu nhận được.
-const MOI = '4.4', NGAY_DO = '25/12/2026';
+const MOI = '4.5', NGAY_DO = '27/12/2026';
 const MUC = { t: ['Tốt', ''], k: ['Dùng được', 'v'], y: ['Chưa tốt', 'd'], c: ['Chưa đo được', 'x'] };
 const nhanMuc = m => el('span', ('nh ' + MUC[m][1]).trim(), MUC[m][0]);
 const dong = (ten, so2, m, ghi, p) => el('div', 'viec', el('div', 'hang', el('b', '', ten), nhanMuc(m)), so2 ? el('div', 'lon', so2) : null, p == null ? null : th(p), ghi ? el('div', 'mo', ghi) : null);
@@ -160,6 +160,8 @@ const DO_THU = [
   ['Phân biệt đúng ai đang nói', 'Sai 10%', 'k', 'Đo trên 16 cuộc hội thoại dựng bằng giọng máy. Chưa đo trên ghi âm thật của shop.'],
   ['Đọc chữ số, tiền, đơn vị thành lời', '29 / 30, trước 5 / 30', 't', 'Ví dụ "1tr2", "NPK 16-16-8", "200kg/ha", "0,5kg". Tính lần chạy đầu trên 30 cách viết không dùng để sửa.', 97],
   ['Dữ liệu ở máy phụ về đủ kho tổng', '24 / 24 loại, trước 7 / 24', 't', 'Tính trên 24 loại dữ liệu, từ ghi âm, điều đã học tới tài khoản AI và đơn hàng. Thử trên các máy giả lập, chưa thử trên máy Windows của shop.', 100],
+  ['Hiểu lời quản lý dạy', '24 / 25, trước 16 / 25', 't', 'Tính trên 25 câu nói thường về hàng hạt giống, không dùng để sửa.', 96],
+  ['Hiểu câu hỏi về kho cuộc gọi', '22 / 25', 't', 'Tính lần chạy đầu trên 25 câu hỏi không dùng để sửa. Ba câu sai đã sửa thêm.', 88],
   ['Tốc độ đáp lời', '0,4 giây', 'k', 'Đo khi giả lập, chưa tính máy thật và đường dây tổng đài. Mục tiêu dưới 0,8 giây khi gọi thật.'],
 ];
 const NHOM_CAU = [['Hỏi về sản phẩm', 10, 14], ['Giá, giao hàng, thanh toán', 10, 11], ['Kể chuyện, lo lắng', 7, 8], ['Từ chối, bận', 8, 8], ['Đặt mua, số lượng', 8, 8], ['Hỏi ai gọi', 4, 4]];

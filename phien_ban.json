@@ -1,15 +1,13 @@
 {
- "ban": "4.4",
- "file": "CaiDat_GoiChotDon_4.4.exe",
- "sha256": "9b4b2ba1d8d6cc0373096f720fc39d08b1e1b083de928955da71390919d685bb",
- "co": 16024064,
- "ngay": "2026-12-25",
+ "ban": "4.5",
+ "file": "CaiDat_GoiChotDon_4.5.exe",
+ "sha256": "1aba152e8bc659cff9aaac71fcfd5c9433c3dd787fcdb1984d630e40df2f2357",
+ "co": 16038400,
+ "ngay": "2026-12-27",
  "ghi_chu": [
-  "Nhiều máy: mọi thứ ở từng máy đều về một kho tổng ở máy chính, thêm tài khoản AI, đơn hàng, khách, số không được gọi, câu đã cất, đoạn đã chấm, nhật ký việc.",
-  "Đăng nhập AI ở một máy là mọi máy đều có. Số lượt mỗi tháng tính chung cả nhóm. Tắt được ở trang Nhiều máy.",
-  "Trang Nhiều máy cho biết kho tổng đang có gì, máy nào đã đưa về đủ, máy nào còn thiếu bao nhiêu.",
-  "Máy chính hỏng: bấm Dùng máy này giữ kho tổng ở một máy khác, các máy còn lại tự theo, máy cũ bật lại tự gộp phần chưa gửi.",
-  "Một máy hỏng dữ liệu không còn kéo cả nhóm mất theo; file ghi âm hỏng được lấy lại từ máy còn bản tốt.",
-  "Ghi âm nằm ở thư mục cũ và file .3gp nay cũng về kho tổng."
+  "Hỏi kho cuộc gọi bằng lời thường ở trang Báo cáo, hoặc hỏi miệng khi Dạy AI: \"tháng này ai chốt tốt nhất\", \"vì sao khách không mua\". Máy tự đếm, không cần khóa AI.",
+  "Nhận xét từng nhân viên tính ngay trên máy: mạnh gì, nên sửa gì, câu nên nói, kèm cuộc để nghe.",
+  "Dạy AI hiểu lời nói thường hơn: \"bà con hỏi... thì\", \"nay hết dưa lưới\", \"trên 500k không thu ship\", \"nhập thêm hạt giống khổ qua giá 28 ngàn\".",
+  "Bộ câu chỉ ghi chắc chắn tốt hơn khi đủ bằng chứng, tránh chọn nhầm câu chỉ nhờ may rủi."
  ]
 }
