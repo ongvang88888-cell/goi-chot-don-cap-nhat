@@ -1,13 +1,13 @@
 {
- "ban": "4.5",
- "file": "CaiDat_GoiChotDon_4.5.exe",
- "sha256": "1aba152e8bc659cff9aaac71fcfd5c9433c3dd787fcdb1984d630e40df2f2357",
- "co": 16038400,
+ "ban": "4.6",
+ "file": "CaiDat_GoiChotDon_4.6.exe",
+ "sha256": "977fb655d40a59c655bfa4814296a67c8598f255d2d8169b5f112d6514c1a877",
+ "co": 16048128,
  "ngay": "2026-12-27",
  "ghi_chu": [
-  "Hỏi kho cuộc gọi bằng lời thường ở trang Báo cáo, hoặc hỏi miệng khi Dạy AI: \"tháng này ai chốt tốt nhất\", \"vì sao khách không mua\". Máy tự đếm, không cần khóa AI.",
-  "Nhận xét từng nhân viên tính ngay trên máy: mạnh gì, nên sửa gì, câu nên nói, kèm cuộc để nghe.",
-  "Dạy AI hiểu lời nói thường hơn: \"bà con hỏi... thì\", \"nay hết dưa lưới\", \"trên 500k không thu ship\", \"nhập thêm hạt giống khổ qua giá 28 ngàn\".",
-  "Bộ câu chỉ ghi chắc chắn tốt hơn khi đủ bằng chứng, tránh chọn nhầm câu chỉ nhờ may rủi."
+  "AI nói đời thường hơn: bớt dạ ạ, không lặp câu, biết đáp lại lời khen, câu đùa, lời than của khách. Chọn kiểu nói ở trang Cài đặt.",
+  "Khách có tang hoặc đang bệnh thì AI hỏi thăm rồi dừng, không mời mua. Khách kể chuyện không còn bị ghi nhầm thành đơn.",
+  "Giọng có chỗ nghỉ dài ngắn, câu to câu nhẹ, nói chậm hơn với cô chú lớn tuổi.",
+  "Tạo sẵn nhiều câu hơn nên đáp nhanh hơn. Câu còn thiếu máy tự tạo lúc rảnh."
  ]
 }
