@@ -1,13 +1,13 @@
 {
- "ban": "4.8",
- "file": "CaiDat_GoiChotDon_4.8.exe",
- "sha256": "c5b32d4771511c345eed90898a37bf533c75b664caaa5a9b43a391d1e091b636",
- "co": 16070144,
+ "ban": "4.9",
+ "file": "CaiDat_GoiChotDon_4.9.exe",
+ "sha256": "f5e1e76f8c10923bcf568abaa86293db63b9858f8c7071d9f9aa880c26e7f6ef",
+ "co": 16078848,
  "ngay": "2026-12-28",
  "ghi_chu": [
-  "Sửa lỗi nặng: khách xác nhận \"không lấy\" có lúc bị ghi thành đơn.",
-  "Sửa lỗi khách đổi địa chỉ mà đơn vẫn giữ tên đường cũ. Đổi tên, số nhà, bớt hàng, đổi món lúc đọc lại đơn đều đúng.",
-  "Ghi lại lời dặn giao hàng của khách. Khách nói thêm hàng khi AI đang hỏi tên thì không còn bị bỏ sót.",
-  "Nhiều máy: máy phụ nhận ra máy chính hỏng nhanh gấp đôi."
+  "AI thuyết phục khéo hơn: khách ngại giá, sợ lừa, sợ khó, không có đất, để suy nghĩ... thì gỡ đúng điều đó bằng thông tin thật của shop.",
+  "Khách hẹn dịp khác hoặc cần hỏi người nhà thì AI hẹn gọi lại, không cúp máy ngang.",
+  "Trang Cài đặt chỉ ra shop cần ghi thêm gì để AI có lý lẽ thuyết phục.",
+  "Khách kể chuyện mua đất, trồng mấy cây không còn bị ghi nhầm thành đơn."
  ]
 }
