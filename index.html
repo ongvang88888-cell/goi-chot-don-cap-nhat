@@ -141,11 +141,12 @@ function phanHoc(h) {
 }
 // ---- Đánh giá ----
 // Số đo trong phòng thử: chỉ sửa khi đo lại. Số từ máy của bạn thì tính ngay từ bảng số liệu nhận được.
-const MOI = '5.2', NGAY_DO = '28/12/2026';
+const MOI = '5.3', NGAY_DO = '28/12/2026';
 const MUC = { t: ['Tốt', ''], k: ['Dùng được', 'v'], y: ['Chưa tốt', 'd'], c: ['Chưa đo được', 'x'] };
 const nhanMuc = m => el('span', ('nh ' + MUC[m][1]).trim(), MUC[m][0]);
 const dong = (ten, so2, m, ghi, p) => el('div', 'viec', el('div', 'hang', el('b', '', ten), nhanMuc(m)), so2 ? el('div', 'lon', so2) : null, p == null ? null : th(p), ghi ? el('div', 'mo', ghi) : null);
 const DO_THU = [
+  ['Một nút chạy cả chuỗi việc', '7/7 bài', 't', 'Bản 5.3. Thử với dữ liệu giả lập: đúng thứ tự, hỏng thì tự làm lại, nhường cuộc gọi, không tự gọi khách.'],
   ['Giọng AI giống nhân viên tới đâu', '', 'c', 'Phần mềm tự đo trên máy của bạn khi luyện giọng. Xem ở trang Luyện giọng.'],
   ['Nhiều máy cùng đọc kỹ cuộc gọi', '60 trên 60 cuộc về kho tổng', 't', 'Ba phần mềm chạy cùng lúc, tắt ngang một máy giữa chừng, không cuộc nào mất. Dùng AI giả để thử đường truyền, chưa đo tốc độ trên máy thật.'],
   ['Tính tiền đúng khi có giá mua nhiều', '1.500 cuộc thử, 0 lỗi', 't', 'Cuộc gọi giả với câu khách trộn ngẫu nhiên. AI không nói sai giá và không mời mua thêm quá một lần.'],

@@ -1,13 +1,14 @@
 {
- "ban": "5.2",
- "file": "CaiDat_GoiChotDon_5.2.exe",
- "sha256": "023b2c6742ebd2e565a06500609ca252dd847430684cd1b2af6adabfca649f7a",
- "co": 16115712,
+ "ban": "5.3",
+ "file": "CaiDat_GoiChotDon_5.3.exe",
+ "sha256": "25e7ebb0cbbfd32d768fe7e4f39815d4fe867fe29b03482d7f50e0c9d1b6000e",
+ "co": 16126464,
  "ngay": "2026-12-28",
  "ghi_chu": [
-  "Trang Luyện giọng mới: phần mềm liên tục so giọng AI với ghi âm nhân viên, tìm chỗ còn nghe ra máy, thử cách sửa và chỉ giữ cách hơn rõ. Có ghi đang làm gì và làm bằng cách nào.",
-  "Bạn thử đoán: nghe trộn người thật với AI rồi chọn, câu nào bạn nhận ra là máy sẽ được sửa trước.",
-  "Tiếng nền chạy liền suốt cuộc gọi, quãng nghỉ theo nhịp nhân viên, câu hay dùng có vài cách đọc nên không lần nào cũng y hệt.",
-  "Tìm câu nhân viên hay nói thật để bạn chọn cho AI dùng."
+  "Trang Phát triển: bấm một nút, phần mềm tự nối và chạy lần lượt cả chuỗi từ tải ghi âm tới gọi thử",
+  "Có ghi âm mới, đổi giá hay đổi kịch bản thì tự làm lại các bước liên quan",
+  "Bước nào hỏng thì ghi lý do, làm bước khác trước rồi tự thử lại",
+  "Một chỗ gom hết những việc cần bạn làm",
+  "Luyện giọng: thước đo không còn quên kiểu đọc cũ, câu đọc đều đều được nhận ra và đọc lại"
  ]
 }
