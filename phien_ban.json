@@ -1,13 +1,13 @@
 {
- "ban": "4.9",
- "file": "CaiDat_GoiChotDon_4.9.exe",
- "sha256": "f5e1e76f8c10923bcf568abaa86293db63b9858f8c7071d9f9aa880c26e7f6ef",
- "co": 16078848,
+ "ban": "5.0",
+ "file": "CaiDat_GoiChotDon_5.0.exe",
+ "sha256": "cfc1a433f6a4fc9a1e428d2bf858de36afbd4ec7914e02a89ff43a6493b0b1e0",
+ "co": 16086016,
  "ngay": "2026-12-28",
  "ghi_chu": [
-  "AI thuyết phục khéo hơn: khách ngại giá, sợ lừa, sợ khó, không có đất, để suy nghĩ... thì gỡ đúng điều đó bằng thông tin thật của shop.",
-  "Khách hẹn dịp khác hoặc cần hỏi người nhà thì AI hẹn gọi lại, không cúp máy ngang.",
-  "Trang Cài đặt chỉ ra shop cần ghi thêm gì để AI có lý lẽ thuyết phục.",
-  "Khách kể chuyện mua đất, trồng mấy cây không còn bị ghi nhầm thành đơn."
+  "Thêm giá mua nhiều cho từng sản phẩm, đơn tự tính theo cách rẻ nhất cho khách và AI báo khách khi lấy gần đủ mức.",
+  "Khi báo giá, AI dùng thêm một trong bốn chiêu có bằng chứng: giá mua nhiều, đổi bù, số đơn thật, quà có hạn. Chỉ dùng điều shop đã khai hoặc phần mềm đếm được.",
+  "Bảng Chiêu nào bán được hơn trong Cài đặt so từng cách theo tiền hàng mỗi cuộc, đủ số cuộc mới kết luận.",
+  "Sửa lời mời mua thêm cho đủ miễn phí giao để luôn khớp với tiền thật của đơn."
  ]
 }
