@@ -1,12 +1,13 @@
 {
- "ban": "5.5",
- "file": "CaiDat_GoiChotDon_5.5.exe",
- "sha256": "4a2e049153bff0109015887aa7f97791bb12a8b965813cd94ba625c6a2c8194e",
- "co": 16139264,
+ "ban": "5.6",
+ "file": "CaiDat_GoiChotDon_5.6.exe",
+ "sha256": "89d09456b10b3536ccf153a8939b35cd1700834171609d8f2f3bd4477a1eb367",
+ "co": 16147456,
  "ngay": "2026-12-28",
  "ghi_chu": [
-  "Không cần mật khẩu máy nhánh: AI bấm số, nghe và nói thẳng trong Zoiper đã đăng nhập",
-  "Trang Khách hàng có nút AI gọi qua Zoiper ở từng khách",
-  "Có Zoiper PRO thì AI tự biết lúc khách nhấc máy, cúp máy và tự gọi cả danh sách"
+  "Gọi bằng Zoiper chỉ còn một nút Tự chuẩn bị, kể cả Zoiper miễn phí",
+  "AI tự biết khách nghe máy, tự cúp và gọi khách kế tiếp, không cần bạn xác nhận từng cuộc",
+  "Tự đổi micro sang dây tiếng ảo lúc gọi rồi trả lại, tự tìm loa Zoiper đang dùng, tự nâng tiếng khách nói nhỏ",
+  "Mở lại phần mềm thì tự gọi tiếp nếu bạn cho phép"
  ]
 }
