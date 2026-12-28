@@ -1,12 +1,12 @@
 {
- "ban": "5.4",
- "file": "CaiDat_GoiChotDon_5.4.exe",
- "sha256": "895d08b76cb575a988c04f3994009e048fde3e03981b6ff8f84abc4f52ed8a75",
- "co": 16131072,
+ "ban": "5.5",
+ "file": "CaiDat_GoiChotDon_5.5.exe",
+ "sha256": "4a2e049153bff0109015887aa7f97791bb12a8b965813cd94ba625c6a2c8194e",
+ "co": 16139264,
  "ngay": "2026-12-28",
  "ghi_chu": [
-  "Tự nhận tài khoản Zoiper trên máy: chỉ gõ mật khẩu máy nhánh một lần là AI gọi được khách",
-  "Mở phần mềm khi chưa có mạng, đổi wifi hay tổng đài khởi động lại thì tự nối lại",
-  "Thêm nút Gọi bằng Zoiper ở từng khách khi bạn muốn tự nói chuyện"
+  "Không cần mật khẩu máy nhánh: AI bấm số, nghe và nói thẳng trong Zoiper đã đăng nhập",
+  "Trang Khách hàng có nút AI gọi qua Zoiper ở từng khách",
+  "Có Zoiper PRO thì AI tự biết lúc khách nhấc máy, cúp máy và tự gọi cả danh sách"
  ]
 }
