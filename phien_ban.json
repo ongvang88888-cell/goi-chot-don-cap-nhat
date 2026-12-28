@@ -1,14 +1,12 @@
 {
- "ban": "5.3",
- "file": "CaiDat_GoiChotDon_5.3.exe",
- "sha256": "25e7ebb0cbbfd32d768fe7e4f39815d4fe867fe29b03482d7f50e0c9d1b6000e",
- "co": 16126464,
+ "ban": "5.4",
+ "file": "CaiDat_GoiChotDon_5.4.exe",
+ "sha256": "895d08b76cb575a988c04f3994009e048fde3e03981b6ff8f84abc4f52ed8a75",
+ "co": 16131072,
  "ngay": "2026-12-28",
  "ghi_chu": [
-  "Trang Phát triển: bấm một nút, phần mềm tự nối và chạy lần lượt cả chuỗi từ tải ghi âm tới gọi thử",
-  "Có ghi âm mới, đổi giá hay đổi kịch bản thì tự làm lại các bước liên quan",
-  "Bước nào hỏng thì ghi lý do, làm bước khác trước rồi tự thử lại",
-  "Một chỗ gom hết những việc cần bạn làm",
-  "Luyện giọng: thước đo không còn quên kiểu đọc cũ, câu đọc đều đều được nhận ra và đọc lại"
+  "Tự nhận tài khoản Zoiper trên máy: chỉ gõ mật khẩu máy nhánh một lần là AI gọi được khách",
+  "Mở phần mềm khi chưa có mạng, đổi wifi hay tổng đài khởi động lại thì tự nối lại",
+  "Thêm nút Gọi bằng Zoiper ở từng khách khi bạn muốn tự nói chuyện"
  ]
 }
