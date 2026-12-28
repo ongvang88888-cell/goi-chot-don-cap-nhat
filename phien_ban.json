@@ -1,13 +1,13 @@
 {
- "ban": "5.1",
- "file": "CaiDat_GoiChotDon_5.1.exe",
- "sha256": "d24e406007d1edc5191abf335ec3dc3e55df2435fd5fc6917cfaef9a56e8e66a",
- "co": 16092672,
+ "ban": "5.2",
+ "file": "CaiDat_GoiChotDon_5.2.exe",
+ "sha256": "023b2c6742ebd2e565a06500609ca252dd847430684cd1b2af6adabfca649f7a",
+ "co": 16115712,
  "ngay": "2026-12-28",
  "ghi_chu": [
-  "Máy nào có Ollama thì máy đó cùng đọc kỹ các cuộc gọi chưa rõ kết quả. Máy chính chia việc nên không máy nào đọc trùng, kết quả về kho tổng ngay.",
-  "Về kho tổng thêm: lời dặn khi gọi, món hết hàng, số lần gọi lại, phần bạn chấm từng cuộc gọi, nhóm so AI với nhân viên, điểm thi của AI.",
-  "Tự sao lưu khách hàng và cuộc gọi ở máy chính, có nút lấy lại khi đổi máy hoặc máy cũ hỏng. Xem ở trang Cài đặt.",
-  "Nên nâng cấp máy chính trước, rồi các máy còn lại."
+  "Trang Luyện giọng mới: phần mềm liên tục so giọng AI với ghi âm nhân viên, tìm chỗ còn nghe ra máy, thử cách sửa và chỉ giữ cách hơn rõ. Có ghi đang làm gì và làm bằng cách nào.",
+  "Bạn thử đoán: nghe trộn người thật với AI rồi chọn, câu nào bạn nhận ra là máy sẽ được sửa trước.",
+  "Tiếng nền chạy liền suốt cuộc gọi, quãng nghỉ theo nhịp nhân viên, câu hay dùng có vài cách đọc nên không lần nào cũng y hệt.",
+  "Tìm câu nhân viên hay nói thật để bạn chọn cho AI dùng."
  ]
 }
