@@ -1,13 +1,13 @@
 {
- "ban": "4.7",
- "file": "CaiDat_GoiChotDon_4.7.exe",
- "sha256": "5bd224e50df3f1bb6a17bf34c8396cdaee8ac25fefa76edbcc37d050177717f5",
- "co": 16068096,
- "ngay": "2026-12-27",
+ "ban": "4.8",
+ "file": "CaiDat_GoiChotDon_4.8.exe",
+ "sha256": "c5b32d4771511c345eed90898a37bf533c75b664caaa5a9b43a391d1e091b636",
+ "co": 16070144,
+ "ngay": "2026-12-28",
  "ghi_chu": [
-  "Nghe giọng Bắc, Nghệ, Huế, Quảng, Nam, miền Tây đúng hơn nhiều: hai máy nghe cùng lúc và tự sửa chữ nghe nhầm. Máy thứ hai 60 MB, tự tải một lần.",
-  "Nghe không chắc thì AI hỏi lại, không đoán bừa, không ghi nhầm đơn, không cúp máy khi còn ngờ.",
-  "Khách mới nói \"thôi em\" thì hỏi nhẹ lý do đúng một lần. Gọi lại khách hẹn thì nhớ chuyện đang dở. Gần đủ miễn phí giao thì báo khách.",
-  "Khách giọng Bắc thì AI nói bớt tiếng miền Nam."
+  "Sửa lỗi nặng: khách xác nhận \"không lấy\" có lúc bị ghi thành đơn.",
+  "Sửa lỗi khách đổi địa chỉ mà đơn vẫn giữ tên đường cũ. Đổi tên, số nhà, bớt hàng, đổi món lúc đọc lại đơn đều đúng.",
+  "Ghi lại lời dặn giao hàng của khách. Khách nói thêm hàng khi AI đang hỏi tên thì không còn bị bỏ sót.",
+  "Nhiều máy: máy phụ nhận ra máy chính hỏng nhanh gấp đôi."
  ]
 }

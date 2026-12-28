@@ -141,7 +141,7 @@ function phanHoc(h) {
 }
 // ---- Đánh giá ----
 // Số đo trong phòng thử: chỉ sửa khi đo lại. Số từ máy của bạn thì tính ngay từ bảng số liệu nhận được.
-const MOI = '4.7', NGAY_DO = '27/12/2026';
+const MOI = '4.8', NGAY_DO = '28/12/2026';
 const MUC = { t: ['Tốt', ''], k: ['Dùng được', 'v'], y: ['Chưa tốt', 'd'], c: ['Chưa đo được', 'x'] };
 const nhanMuc = m => el('span', ('nh ' + MUC[m][1]).trim(), MUC[m][0]);
 const dong = (ten, so2, m, ghi, p) => el('div', 'viec', el('div', 'hang', el('b', '', ten), nhanMuc(m)), so2 ? el('div', 'lon', so2) : null, p == null ? null : th(p), ghi ? el('div', 'mo', ghi) : null);
