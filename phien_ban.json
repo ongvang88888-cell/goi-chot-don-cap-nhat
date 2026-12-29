@@ -1,12 +1,13 @@
 {
- "ban": "5.7",
- "file": "CaiDat_GoiChotDon_5.7.exe",
- "sha256": "db21822aa61c687cf4bfb0cb0d086b02f27fe327999273cff62d1c4221e9f23c",
- "co": 16155648,
+ "ban": "5.8",
+ "file": "CaiDat_GoiChotDon_5.8.exe",
+ "sha256": "a84291359fc389963b2f5a5a6efda23c899095fb519a7e20cf4e62a07dfb4044",
+ "co": 16162816,
  "ngay": "2026-12-29",
  "ghi_chu": [
-  "Trang Đơn hàng mới: AI chốt xong là tự ghi tên, số điện thoại, địa chỉ, sản phẩm, số lượng và tiền thành bảng",
-  "Sửa đơn, thêm đơn, theo dõi đã gửi hay đã giao, lọc theo ngày và tải ra Excel",
-  "Báo đơn nào còn thiếu thông tin để hỏi lại khách trước khi gửi"
+  "Khung Tự động mới ở trang Phát triển: mọi công tắc tự chạy gom một chỗ",
+  "Thả file vào thư mục hoặc nối Google Sheet là khách mới tự vào danh sách",
+  "Đơn chốt tự ghi ra file Excel, Windows tự báo khi có đơn mới hoặc có việc cần bạn",
+  "Máy soát sẵn cuộc gọi thử, bạn xác nhận cả loạt bằng một nút"
  ]
 }
