@@ -1,13 +1,12 @@
 {
- "ban": "5.8",
- "file": "CaiDat_GoiChotDon_5.8.exe",
- "sha256": "a84291359fc389963b2f5a5a6efda23c899095fb519a7e20cf4e62a07dfb4044",
- "co": 16162816,
+ "ban": "5.9",
+ "file": "CaiDat_GoiChotDon_5.9.exe",
+ "sha256": "fe4f3d72315043f879abb67bd5eedc83991fc42f0e7e0cb95110b9cb1e292f7d",
+ "co": 16173056,
  "ngay": "2026-12-29",
  "ghi_chu": [
-  "Khung Tự động mới ở trang Phát triển: mọi công tắc tự chạy gom một chỗ",
-  "Thả file vào thư mục hoặc nối Google Sheet là khách mới tự vào danh sách",
-  "Đơn chốt tự ghi ra file Excel, Windows tự báo khi có đơn mới hoặc có việc cần bạn",
-  "Máy soát sẵn cuộc gọi thử, bạn xác nhận cả loạt bằng một nút"
+  "Học từ chính lời khách trong ghi âm: câu nào máy chưa hiểu thì tự đem học, có đo phần trăm hiểu được",
+  "Học cả khi không mở phần mềm: Windows tự đánh thức máy ban đêm và khi máy rảnh",
+  "Sửa lỗi AI lên đơn khi khách mới nói có ý mua, ví dụ tính lấy mà chưa có đất"
  ]
 }
